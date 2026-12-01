@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 隐私安全合规与伦理 · 图文复习笔记</title>
+<style>
+:root{
+  --bg:#f6f7fb;
+  --panel:#ffffff;
+  --ink:#1b1e2b;
+  --ink-2:#4a5068;
+  --ink-3:#7b8199;
+  --line:#e6e8f0;
+  --brand:#5b5bd6;
+  --brand-2:#8b5cf6;
+  --brand-soft:#eef0ff;
+  --warn:#d97706;
+  --warn-soft:#fff7e8;
+  --danger:#dc2626;
+  --danger-soft:#fdecec;
+  --ok:#0f9d58;
+  --ok-soft:#e8f6ee;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,22,40,.04),0 8px 24px rgba(20,22,40,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0f1118;
+  --panel:#171a24;
+  --ink:#e8eaf2;
+  --ink-2:#b0b6cc;
+  --ink-3:#7e849c;
+  --line:#262a38;
+  --brand:#8b8bfa;
+  --brand-2:#a78bfa;
+  --brand-soft:#1e2140;
+  --warn-soft:#2a2113;
+  --danger-soft:#2c1818;
+  --ok-soft:#122418;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15.5px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+}
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));z-index:99;transition:width .1s}
+/* layout */
+.wrap{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:0 24px 80px}
+/* sidebar */
+aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding:18px 14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+aside h4{margin:2px 10px 12px;font-size:12px;letter-spacing:.12em;color:var(--ink-3);text-transform:uppercase}
+aside a{display:flex;gap:9px;align-items:baseline;padding:7px 10px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-size:13.6px;line-height:1.5}
+aside a:hover{background:var(--brand-soft);color:var(--brand)}
+aside a.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+aside a span.n{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;min-width:18px}
+aside a.on span.n{color:var(--brand)}
+/* header */
+header{max-width:1240px;margin:0 auto;padding:56px 24px 30px}
+.kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+h1{font-size:34px;line-height:1.3;margin:16px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--ink-2);font-size:15.5px;max-width:760px}
+.meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;color:var(--ink-2)}
+.topbtn{position:fixed;right:22px;bottom:22px;z-index:60;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:10px;padding:8px 12px;cursor:pointer;box-shadow:var(--shadow);font-size:13px}
+.themebtn{position:fixed;right:22px;bottom:66px;z-index:60;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:10px;padding:8px 12px;cursor:pointer;box-shadow:var(--shadow);font-size:13px}
+/* sections */
+section{scroll-margin-top:24px;margin-bottom:34px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;box-shadow:var(--shadow)}
+h2{font-size:22px;margin:0 0 6px;display:flex;align-items:center;gap:12px;letter-spacing:-.01em}
+h2 .num{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
+.lead{color:var(--ink-3);font-size:14px;margin:0 0 20px;padding-left:46px}
+h3{font-size:16.5px;margin:26px 0 10px;padding-left:11px;border-left:3px solid var(--brand)}
+h4{font-size:14.5px;margin:18px 0 8px;color:var(--ink)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+strong{color:var(--ink);font-weight:650}
+em{color:var(--brand);font-style:normal;font-weight:600}
+code{background:var(--brand-soft);color:var(--brand);padding:1px 6px;border-radius:5px;font-size:13px}
+/* callouts */
+.box{border-radius:12px;padding:15px 18px;margin:16px 0;font-size:14.5px;border:1px solid var(--line)}
+.box .t{font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.key{background:var(--brand-soft);border-color:transparent}
+.key .t{color:var(--brand)}
+.warn{background:var(--warn-soft)}
+.warn .t{color:var(--warn)}
+.bad{background:var(--danger-soft)}
+.bad .t{color:var(--danger)}
+.good{background:var(--ok-soft)}
+.good .t{color:var(--ok)}
+/* cards grid */
+.grid{display:grid;gap:14px;margin:16px 0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.card h5{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.card p{font-size:13.8px;color:var(--ink-2);margin:0}
+.card ul{font-size:13.8px;color:var(--ink-2);margin:6px 0 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand);font-weight:600}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.tag.d{background:var(--danger-soft);color:var(--danger)}
+.tag.g{background:var(--ok-soft);color:var(--ok)}
+/* table */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--brand-soft);color:var(--brand);font-weight:650;font-size:13.5px}
+td{color:var(--ink-2)}
+tbody tr:nth-child(even){background:var(--bg)}
+/* bars */
+.bars{margin:14px 0}
+.bar{display:grid;grid-template-columns:190px 1fr 62px;gap:12px;align-items:center;margin:9px 0;font-size:13.5px}
+.bar .lb{color:var(--ink-2)}
+.bar .tr{height:22px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar .fl{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+.bar .fl.low{background:linear-gradient(90deg,#ef4444,#f59e0b)}
+.bar .fl.mid{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.bar .vl{text-align:right;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.bar{grid-template-columns:120px 1fr 54px;font-size:12.5px}}
+/* diagram */
+.fig{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow-x:auto}
+.fig .cap{font-size:12.5px;color:var(--ink-3);margin-top:10px;text-align:center}
+svg{display:block;margin:0 auto;max-width:100%;height:auto}
+/* quiz */
+details{border:1px solid var(--line);border-radius:11px;padding:12px 16px;margin:10px 0;background:var(--bg)}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--ink);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"▸ ";color:var(--brand);font-weight:700}
+details[open] summary:before{content:"▾ "}
+details .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink-2)}
+/* term list */
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:14px 0}
+@media(max-width:700px){.terms{grid-template-columns:1fr}}
+.term{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.8px}
+.term b{color:var(--ink);min-width:132px;font-weight:650}
+.term span{color:var(--ink-2)}
+/* flow list */
+.steps{counter-reset:s;margin:14px 0;padding:0;list-style:none}
+.steps li{position:relative;padding:12px 16px 12px 52px;border:1px solid var(--line);border-radius:11px;margin:9px 0;background:var(--bg);font-size:14px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+.note{font-size:12.5px;color:var(--ink-3)}
+@media(max-width:960px){
+  .wrap{grid-template-columns:1fr;padding:0 16px 60px}
+  aside{position:static;max-height:none;order:-1}
+  header{padding:32px 16px 20px}
+  h1{font-size:26px}
+  section{padding:22px 18px}
+}
+@media print{
+  aside,.topbtn,.themebtn,#bar{display:none}
+  .wrap{grid-template-columns:1fr}
+  section{break-inside:avoid;box-shadow:none}
+  details{break-inside:avoid}
+  details .ans{display:block!important}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<header>
+  <span class="kicker">AI ETHICS · MODULE: PRIVACY &amp; SECURITY</span>
+  <h1>AI 隐私、安全合规与伦理 · 图文复习笔记</h1>
+  <p class="sub">根据课堂录音转写稿整理。核心线索只有一条：<strong>法律合规只是地板，伦理才是天花板</strong>——AI 让人从"被看见"走向"被预测、被影响"，而这套能力如何被治理，决定了它是公共服务还是监控基础设施。</p>
+  <div class="meta">
+    <span class="chip">15 个知识模块</span>
+    <span class="chip">2 个完整案例拆解</span>
+    <span class="chip">GDPR 七原则 + 六项合法基础</span>
+    <span class="chip">12 道自测题</span>
+    <span class="chip">中英术语对照</span>
+  </div>
+</header>
+
+<div class="wrap">
+<aside>
+  <h4>目录</h4>
+  <a href="#s0"><span class="n">00</span><span>课程地图</span></a>
+  <a href="#s1"><span class="n">01</span><span>合规 ≠ 伦理</span></a>
+  <a href="#s2"><span class="n">02</span><span>AI 监控五问</span></a>
+  <a href="#s3"><span class="n">03</span><span>观看→预测→先发制人</span></a>
+  <a href="#s4"><span class="n">04</span><span>说服 vs 操纵</span></a>
+  <a href="#s5"><span class="n">05</span><span>数据经纪人产业链</span></a>
+  <a href="#s6"><span class="n">06</span><span>人脸识别：精度与偏见</span></a>
+  <a href="#s7"><span class="n">07</span><span>案例①大学课堂人脸识别</span></a>
+  <a href="#s8"><span class="n">08</span><span>案例②Clearview AI</span></a>
+  <a href="#s9"><span class="n">09</span><span>智慧城市：隐私 vs 安全</span></a>
+  <a href="#s10"><span class="n">10</span><span>供应商的三种立场</span></a>
+  <a href="#s11"><span class="n">11</span><span>GDPR 原则与合法基础</span></a>
+  <a href="#s12"><span class="n">12</span><span>监控资本主义</span></a>
+  <a href="#s13"><span class="n">13</span><span>Meta / Google 案例</span></a>
+  <a href="#s14"><span class="n">14</span><span>自测题</span></a>
+  <a href="#s15"><span class="n">15</span><span>术语表</span></a>
+</aside>
+
+<main>
+
+<!-- 00 -->
+<section id="s0">
+  <h2><span class="num">00</span>课程地图：这堂课在讲什么</h2>
+  <p class="lead">一句话概括：数据既是 AI 的燃料，也是 AI 伦理最大的风险源。</p>
+
+  <div class="box key">
+    <div class="t">◆ 开篇断言</div>
+    <p><em>"Behaviour and data is the lifeblood of AI. It goes everywhere."</em> —— 行为与数据是 AI 的血液，无处不在。因此 AI 伦理中最大的议题之一，就是隐私。</p>
+  </div>
+
+  <div class="fig">
+  <svg viewBox="0 0 900 300" width="900" height="300" role="img" aria-label="课程逻辑主线图">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5b5bd6"/><stop offset="100%" stop-color="#8b5cf6"/>
+      </linearGradient>
+      <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6"/>
+      </marker>
+    </defs>
+    <rect x="14" y="60" width="176" height="88" rx="12" fill="url(#g1)"/>
+    <text x="102" y="98" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">数据是 AI 的血液</text>
+    <text x="102" y="120" text-anchor="middle" fill="#e6e4ff" font-size="12">采集无处不在</text>
+
+    <rect x="228" y="60" width="176" height="88" rx="12" fill="url(#g1)"/>
+    <text x="316" y="98" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">能力升级</text>
+    <text x="316" y="120" text-anchor="middle" fill="#e6e4ff" font-size="12">了解 / 预测 / 影响</text>
+
+    <rect x="442" y="60" width="176" height="88" rx="12" fill="url(#g1)"/>
+    <text x="530" y="98" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">伦理失守风险</text>
+    <text x="530" y="120" text-anchor="middle" fill="#e6e4ff" font-size="12">监控 / 操纵 / 歧视</text>
+
+    <rect x="656" y="60" width="176" height="88" rx="12" fill="url(#g1)"/>
+    <text x="744" y="98" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">治理与问责</text>
+    <text x="744" y="120" text-anchor="middle" fill="#e6e4ff" font-size="12">法律 + 伦理 + 监督</text>
+
+    <line x1="190" y1="104" x2="224" y2="104" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="404" y1="104" x2="438" y2="104" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="618" y1="104" x2="652" y2="104" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#ar)"/>
+
+    <rect x="14" y="196" width="818" height="72" rx="12" fill="none" stroke="#c9cbdd" stroke-dasharray="6 5"/>
+    <text x="423" y="224" text-anchor="middle" font-size="13.5" fill="#4a5068">贯穿全课的问题：合规 ≠ 伦理。法律设定的是"最低标准"，伦理要求的是"更高标准"</text>
+    <text x="423" y="247" text-anchor="middle" font-size="13" fill="#7b8199">真正的挑战：在一个一切皆可监控、分析、预测的世界里，如何保住人的自由、尊严与自主权</text>
+  </svg>
+  <div class="cap">图 1：全课逻辑主线</div>
+  </div>
+
+  <h3>本课的四个案例 / 场景</h3>
+  <div class="grid g4">
+    <div class="card"><h5>🏫 大学课堂</h5><p>人脸识别点名 + 参与度评分</p></div>
+    <div class="card"><h5>🔎 Clearview AI</h5><p>30 亿张照片的抓取与匹配</p></div>
+    <div class="card"><h5>🏙 智慧城市</h5><p>隐私与安全的天平怎么摆</p></div>
+    <div class="card"><h5>📱 平台经济</h5><p>Meta / Google 与监控资本主义</p></div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section id="s1">
+  <h2><span class="num">01</span>Beyond Compliance：合规 ≠ 伦理</h2>
+  <p class="lead">这是整堂课的立论基础，必考。</p>
+
+  <p>GDPR（General Data Protection Regulation，通用数据保护条例）被视为立法上的<strong>黄金标准</strong>，遵守它已是强制要求。但讲师强调：<em>一个合规的系统可以是合法的，或在技术上合规，却依然在伦理上有问题</em>。</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 720 250" width="720" height="250" role="img" aria-label="合规与伦理层级金字塔">
+    <polygon points="360,20 620,110 620,220 100,220 100,110" fill="none" stroke="#c9cbdd" stroke-width="1.5"/>
+    <polygon points="360,20 620,110 620,155 100,155 100,110" fill="#8b5cf6" opacity=".14"/>
+    <polygon points="100,155 620,155 620,220 100,220" fill="#5b5bd6" opacity=".16"/>
+    <text x="360" y="96" text-anchor="middle" font-size="15" font-weight="700" fill="#8b5cf6">伦 理 层（更高标准）</text>
+    <text x="360" y="118" text-anchor="middle" font-size="12.5" fill="#4a5068">什么是对的？什么是负责任的？自主、尊严、公平</text>
+    <text x="360" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#5b5bd6">法 律 层（最低标准）</text>
+    <text x="360" y="204" text-anchor="middle" font-size="12.5" fill="#4a5068">GDPR / PDPO / FERPA —— 不遵守即面临处罚</text>
+    <text x="360" y="240" text-anchor="middle" font-size="12" fill="#7b8199">多数组织只停在底层：我们合规了吗？拿到同意了吗？会被罚吗？</text>
+  </svg>
+  <div class="cap">图 2：法律是地板，伦理是天花板</div>
+  </div>
+
+  <h3>为什么"只问合规"不够</h3>
+  <ul>
+    <li>组织普遍只问：<strong>"How do we comply with GDPR?"</strong> —— 有没有拿到用户同意？是否满足监管要求？怕的是<strong>立刻到来的处罚</strong>。</li>
+    <li>但在 <em>AI 监控时代</em>，问题早已溢出合规范畴：遍布的摄像头与物联网传感器持续抓取个人数据。</li>
+    <li>法律确立的是<strong>最低标准（minimum standards）</strong>；伦理追问的是<strong>正确与责任（what is right and responsible）</strong>。</li>
+  </ul>
+
+  <div class="box key">
+    <div class="t">◆ 最值得背下来的一句</div>
+    <p>"AI 进步的最大危险，不在于<strong>今天</strong>有人在看着我们，而在于<strong>明天</strong> AI 让组织机构能够以<em>前所未有的规模</em>去<strong>了解、预测并影响</strong>我们。"</p>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠ 转写稿勘误提醒</div>
+    <p>录音转写质量较差，出现了若干明显识别错误，复习时请以概念为准：</p>
+    <ul>
+      <li>"TDDR 或 PDO" → 应为 <strong>GDPR</strong> 与香港 <strong>PDPO</strong>《个人资料（隐私）条例》</li>
+      <li>"It undermines privacy of harmony" → 应为危害 <strong>privacy / civil liberties</strong>（隐私与公民自由）</li>
+      <li>"Live RAM and Excel" → 应为数据经纪公司 <strong>LiveRamp</strong> 与 <strong>Acxiom</strong></li>
+      <li>"Maintenance Capitalism / Xuanda Shuobao" → 应为 <strong>Surveillance Capitalism</strong>（监控资本主义），提出者为 <strong>Shoshana Zuboff</strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <h2><span class="num">02</span>AI 监控：必须先问的五个问题</h2>
+  <p class="lead">在讨论"如何合规"之前，先讨论"该不该做"。</p>
+
+  <ol class="steps">
+    <li><strong>到底该不该收集这些数据？</strong>（Shall we collect this data at all?）—— 这是先于一切技术问题的问题。</li>
+    <li><strong>监控是否与风险相称？</strong>（Is the surveillance proportionate to the risk?）—— 即<em>比例原则</em>。装一个摄像头抓小偷，和全天候采集全校师生表情，是两回事。</li>
+    <li><strong>未来会不会被滥用？</strong>（Could the system be misused in the future?）—— 系统当下运行正常，不代表未来不会被换到别的场景、被别的人掌握。</li>
+    <li><strong>被监控者知情吗？有真正有意义的退出机制吗？</strong>（Do they have meaningful ways to opt out?）—— GDPR 要求在监控区域明确标示。</li>
+    <li><strong>持续被监控，会如何改变人本身？</strong>（How does constant monitoring affect human beings?）</li>
+  </ol>
+
+  <h3>知情与退出：智慧城市里的死结</h3>
+  <p>数据保护的基本原则之一是<strong>收集个人数据前须取得同意</strong>。但在监控场景下出现两个难题：</p>
+  <div class="grid g2">
+    <div class="card">
+      <h5>❌ 无法"有意义地退出"</h5>
+      <p>不像社交媒体——不喜欢可以退出、换一个平台。你住在城里、在城里上班、通勤必然穿过监控空间，<strong>你无法退出你所居住的城市</strong>。</p>
+    </div>
+    <div class="card">
+      <h5>❄ 寒蝉效应 Chilling Effect</h5>
+      <p>一旦意识到自己随时被看着，人会<strong>自我审查</strong>：那些完全合法、本属于自由的事，也不去做了。于是<em>基本自由被悄悄拿走</em>。</p>
+    </div>
+  </div>
+
+  <div class="box bad">
+    <div class="t">✖ 关键区分</div>
+    <p>寒蝉效应<strong>不是</strong>"不能做违法的事"，而是"连<strong>合法</strong>的事也犹豫着不做了"。讲师的原话：<em>"It's not as if they committed a crime — it's just that these are things they would otherwise be freely able to do."</em></p>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="s3">
+  <h2><span class="num">03</span>三级跳：从"被看见"到"被先发制人"</h2>
+  <p class="lead">监控的危害不在于记录过去，而在于抢占未来。</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 880 230" width="880" height="230" role="img" aria-label="监控三级跳流程图">
+    <defs>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#5b5bd6"/><stop offset="100%" stop-color="#8b5cf6"/>
+      </linearGradient>
+      <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6"/></marker>
+    </defs>
+    <rect x="20" y="58" width="200" height="96" rx="12" fill="url(#g2)"/>
+    <text x="120" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">① WATCH</text>
+    <text x="120" y="116" text-anchor="middle" fill="#e8e6ff" font-size="12.5">摄像头 / 传感器采集</text>
+    <text x="120" y="136" text-anchor="middle" fill="#cfccff" font-size="12">识别你是谁、在哪、做了什么</text>
+
+    <rect x="264" y="58" width="200" height="96" rx="12" fill="url(#g2)"/>
+    <text x="364" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">② PREDICT</text>
+    <text x="364" y="116" text-anchor="middle" fill="#e8e6ff" font-size="12.5">AI 建模推断</text>
+    <text x="364" y="136" text-anchor="middle" fill="#cfccff" font-size="12">你倾向怎么做、怎么想</text>
+
+    <rect x="508" y="58" width="200" height="96" rx="12" fill="url(#g2)"/>
+    <text x="608" y="92" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">③ PREEMPT</text>
+    <text x="608" y="116" text-anchor="middle" fill="#e8e6ff" font-size="12.5">先发制人</text>
+    <text x="608" y="136" text-anchor="middle" fill="#cfccff" font-size="12">限制、拦截、剥夺机会</text>
+
+    <line x1="222" y1="106" x2="260" y2="106" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#ar2)"/>
+    <line x1="466" y1="106" x2="504" y2="106" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#ar2)"/>
+
+    <rect x="730" y="58" width="136" height="96" rx="12" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="798" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">如果预测错了？</text>
+    <text x="798" y="120" text-anchor="middle" font-size="12" fill="#4a5068">不公正地失去</text>
+    <text x="798" y="138" text-anchor="middle" font-size="12" fill="#4a5068">工作 / 机会 / 自由</text>
+    <line x1="710" y1="106" x2="726" y2="106" stroke="#dc2626" stroke-width="2.5" marker-end="url(#ar2)"/>
+
+    <text x="440" y="196" text-anchor="middle" font-size="13" fill="#7b8199">每一条预测都有下一步：不是记录，而是行动。</text>
+  </svg>
+  <div class="cap">图 3：监控的三级跳</div>
+  </div>
+
+  <h3>为什么"预测"本身就是伤害</h3>
+  <ul>
+    <li><strong>推断可能出错、可能带偏见</strong>：从你身上得出的结论，可能在某个你<em>从未设想过的场景</em>里被用来对你做决定。</li>
+    <li><strong>影响的是机会</strong>：影响你获得某物、完成某事的机会（chances and opportunities）——这不公平。</li>
+    <li><strong>从风险管理滑向自由剥夺</strong>：组织会说这是"风险管理"（预防风险、防止损失）；但一旦预测把你标成高风险，你就会<em>被限制自由、被挡在某些工作和职位之外</em>。</li>
+    <li><strong>以"难以问责的方式"侵蚀个人自由</strong>：底层技术（AI + 大数据）本身中立，但组合起来可以 quietly 拿走个人自由。</li>
+  </ul>
+
+  <div class="box key">
+    <div class="t">◆ 一句话记忆</div>
+    <p>监控真正的问题不是"有人在看"，而是<strong>看的人可以据此提前对你动手</strong>。预测 → 预防性行动 → 限制自由。</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="s4">
+  <h2><span class="num">04</span>说服、操纵与助推：自主权是怎么没的</h2>
+  <p class="lead">同样一份数据，可以"帮你"，也可以"操控你"。</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 840 150" width="840" height="150" role="img" aria-label="说服到操纵的光谱">
+    <defs><linearGradient id="sp" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f9d58"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient></defs>
+    <rect x="40" y="58" width="760" height="26" rx="13" fill="url(#sp)" opacity=".85"/>
+    <circle cx="80" cy="71" r="9" fill="#0f9d58"/>
+    <circle cx="420" cy="71" r="9" fill="#f59e0b"/>
+    <circle cx="760" cy="71" r="9" fill="#dc2626"/>
+    <text x="80" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#0f9d58">说服 Persuasion</text>
+    <text x="420" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706">助推 Nudging</text>
+    <text x="760" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">操纵 Manipulation</text>
+    <text x="80" y="112" text-anchor="middle" font-size="12" fill="#4a5068">给你完整选项</text>
+    <text x="80" y="130" text-anchor="middle" font-size="12" fill="#4a5068">让你自己分析判断</text>
+    <text x="420" y="112" text-anchor="middle" font-size="12" fill="#4a5068">一点点地推</text>
+    <text x="420" y="130" text-anchor="middle" font-size="12" fill="#4a5068">引导至某个决定/购买/信念</text>
+    <text x="760" y="112" text-anchor="middle" font-size="12" fill="#4a5068">只给部分信息</text>
+    <text x="760" y="130" text-anchor="middle" font-size="12" fill="#4a5068">利用人格弱点替你选</text>
+  </svg>
+  <div class="cap">图 4：从说服到操纵的光谱（边界是模糊的）</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h5><span class="tag g">正面</span> 个性化服务</h5>
+      <p>企业基于你的数据，给出更贴合的推荐与界面——就像网站变得更"懂你"，客服体验更好。</p>
+    </div>
+    <div class="card">
+      <h5><span class="tag d">反面</span> 被引导的选择</h5>
+      <p>同样的数据可以反过来用：<strong>只呈现部分信息</strong>，利用你的人格特征与心理弱点，把你推向别人希望你做出的选择。</p>
+    </div>
+  </div>
+
+  <div class="box bad">
+    <div class="t">✖ 操纵最隐蔽的地方</div>
+    <p>被操纵的人<strong>以为自己在自主决定、自己在审视判断</strong>，实际上已被推向某个方向。自主权（autonomy）的丧失，恰恰发生在"我感觉是我在选"的时刻。</p>
+  </div>
+
+  <p><strong>助推（nudging）</strong>：被一点一点推向某些决策、购买或信念。算法因为掌握你的画像与<em>心理脆弱点（psychological vulnerability）</em>，知道该从哪里下手。</p>
+</section>
+
+<!-- 05 -->
+<section id="s5">
+  <h2><span class="num">05</span>数据经纪人：行为数据如何变成商品</h2>
+  <p class="lead">免费服务的另一面——你就是产品。</p>
+
+  <div class="fig">
+  <svg viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="数据经纪人产业链流向图">
+    <defs>
+      <marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6"/></marker>
+      <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5b5bd6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+    </defs>
+    <text x="92" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#4a5068">数据来源</text>
+    <rect x="14" y="42" width="156" height="52" rx="9" fill="#eef0ff" stroke="#c9cbdd"/>
+    <text x="92" y="65" text-anchor="middle" font-size="13" fill="#1b1e2b">手机 App</text>
+    <text x="92" y="83" text-anchor="middle" font-size="11.5" fill="#7b8199">使用时长 / 点击 / 位置</text>
+
+    <rect x="14" y="104" width="156" height="52" rx="9" fill="#eef0ff" stroke="#c9cbdd"/>
+    <text x="92" y="127" text-anchor="middle" font-size="13" fill="#1b1e2b">网站与 Cookie</text>
+    <text x="92" y="145" text-anchor="middle" font-size="11.5" fill="#7b8199">来过没 / 停留多久</text>
+
+    <rect x="14" y="166" width="156" height="52" rx="9" fill="#eef0ff" stroke="#c9cbdd"/>
+    <text x="92" y="189" text-anchor="middle" font-size="13" fill="#1b1e2b">线上 / 线下行为</text>
+    <text x="92" y="207" text-anchor="middle" font-size="11.5" fill="#7b8199">无处不在的追踪</text>
+
+    <rect x="14" y="228" width="156" height="52" rx="9" fill="#eef0ff" stroke="#c9cbdd"/>
+    <text x="92" y="251" text-anchor="middle" font-size="13" fill="#1b1e2b">人脸识别 / 摄像头</text>
+    <text x="92" y="269" text-anchor="middle" font-size="11.5" fill="#7b8199">一旦识别即可跨时拼接</text>
+
+    <line x1="172" y1="68" x2="286" y2="140" stroke="#c9cbdd" stroke-width="1.6" marker-end="url(#ar3)"/>
+    <line x1="172" y1="130" x2="286" y2="145" stroke="#c9cbdd" stroke-width="1.6" marker-end="url(#ar3)"/>
+    <line x1="172" y1="192" x2="286" y2="150" stroke="#c9cbdd" stroke-width="1.6" marker-end="url(#ar3)"/>
+    <line x1="172" y1="254" x2="286" y2="155" stroke="#c9cbdd" stroke-width="1.6" marker-end="url(#ar3)"/>
+
+    <rect x="292" y="96" width="200" height="88" rx="12" fill="url(#g3)"/>
+    <text x="392" y="126" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">数据经纪人</text>
+    <text x="392" y="148" text-anchor="middle" fill="#e8e6ff" font-size="12">Data Brokers</text>
+    <text x="392" y="168" text-anchor="middle" fill="#cfccff" font-size="11.5">收集 → 聚合 → 打包 → 出售</text>
+
+    <line x1="494" y1="140" x2="606" y2="108" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#ar3)"/>
+    <line x1="494" y1="140" x2="606" y2="172" stroke="#8b5cf6" stroke-width="1.8" marker-end="url(#ar3)"/>
+
+    <rect x="612" y="72" width="200" height="68" rx="10" fill="#fff7e8" stroke="#f0c078"/>
+    <text x="712" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">企业</text>
+    <text x="712" y="120" text-anchor="middle" font-size="12" fill="#4a5068">精准广告 / 捕获客户 / 促成购买</text>
+
+    <rect x="612" y="156" width="200" height="68" rx="10" fill="#fdecec" stroke="#f0a0a0"/>
+    <text x="712" y="182" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">政府</text>
+    <text x="712" y="204" text-anchor="middle" font-size="12" fill="#4a5068">画像 / 监控 / 执法用途</text>
+
+    <text x="430" y="292" text-anchor="middle" font-size="12.5" fill="#7b8199">数据掮客行业规模巨大：数百万人每天持续产出数据，交易额以百万美元计（Oracle、LiveRamp、Acxiom 等）</text>
+  </svg>
+  <div class="cap">图 5：行为数据的商品化链条</div>
+  </div>
+
+  <h3>要记住的三个事实</h3>
+  <ul>
+    <li><strong>有价值的数据就是产品</strong>，具有金融与经济价值。"这就是这场游戏的商业逻辑。"</li>
+    <li><strong>你的人脸一旦被识别，你的全部行为就可被记录、分析、追踪</strong>——不只是今天，而是昨天、明天、每一天；据此可以拼出你是谁、你的活动轨迹、你的档案。</li>
+    <li>Wi-Fi 带宽、算力与 AI 的进步，让<strong>面部识别（甚至情绪识别）</strong>无处不在，成本越来越低。</li>
+  </ul>
+</section>
+
+<!-- 06 -->
+<section id="s6">
+  <h2><span class="num">06</span>人脸识别：精度、偏见与误认风险</h2>
+  <p class="lead">技术不是客观的——它的准确率，对不同的人并不一样。</p>
+
+  <h3>2D 还是 3D，决定了安全等级</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h5><span class="tag w">主流</span> 2D 摄像头</h5>
+      <p>绝大多数监控摄像头是 2D 的：拍一张平面照片做比对。受实践与成本限制，准确率有限。</p>
+    </div>
+    <div class="card">
+      <h5><span class="tag g">更安全</span> 3D 结构光（如 iPhone Face ID）</h5>
+      <p>构建面部的三维深度模型，误识率可提升到<strong>百万分之一</strong>量级，安全性高得多。</p>
+    </div>
+  </div>
+
+  <h3>准确率随场景急剧下滑</h3>
+  <div class="bars">
+    <div class="bar"><div class="lb">1:1 验证（是不是你本人）</div><div class="tr"><div class="fl" style="width:99%"></div></div><div class="vl">≈99%</div></div>
+    <div class="bar"><div class="lb">1:N 群组识别（在人群里找你）</div><div class="tr"><div class="fl mid" style="width:88%"></div></div><div class="vl">&lt;90%</div></div>
+    <div class="bar"><div class="lb">非理想环境（角度/光线/移动）</div><div class="tr"><div class="fl low" style="width:70%"></div></div><div class="vl">≈70%</div></div>
+    <div class="bar"><div class="lb">课堂表情→参与度推断</div><div class="tr"><div class="fl mid" style="width:85%"></div></div><div class="vl">80–90%</div></div>
+    <div class="bar"><div class="lb">3D 深度识别（Face ID 类）</div><div class="tr"><div class="fl" style="width:99.9%"></div></div><div class="vl">误识 1/10⁶</div></div>
+  </div>
+  <p class="note">说明：以上为课堂中给出的量级，用于理解"场景越不理想、任务越开放，准确率越低"这一趋势，非实验室精确指标。</p>
+
+  <div class="box bad">
+    <div class="t">✖ 最关键的伦理点：不平等的错误率</div>
+    <p>人脸识别算法<strong>基于历史数据训练</strong>，而历史数据本身带有偏见，因此存在<em>人口统计学差异（demographic differences）</em>——对某些肤色、族裔群体的识别准确率明显更低。</p>
+    <p>这之所以是不公平（unfair），不仅因为"技术不准"，更因为<strong>这种不准确不是均匀分布的</strong>：少数群体会不成比例地承担被误认、被盘查、被标记的后果。公平性（fairness）是数据保护的基本原则之一。</p>
+  </div>
+
+  <p class="note">📌 转写勘误：录音中出现"准确率从 99% 掉到 7%"的说法，疑似识别错误（应为 70% 量级）。记忆时重点记<strong>"存在显著下降"这一事实与伦理含义</strong>，不要记这个可疑数字。</p>
+</section>
+
+<!-- 07 -->
+<section id="s7">
+  <h2><span class="num">07</span>案例 ①：大学课堂人脸识别</h2>
+  <p class="lead">本课最重要的完整案例，几乎每个考点都在里面。</p>
+
+  <div class="box key">
+    <div class="t">◆ 案例背景</div>
+    <p>某大学计划在<strong>教室安装人脸识别系统</strong>，用途有二：<strong>①自动点名考勤</strong>（课程有出勤要求，出勤占评分比例）；<strong>②评估学生课堂参与度（engagement）</strong>。</p>
+    <p>传统点名费时费力；刷卡方案仍需人工计数，且学生可能忘带学生证。于是有人提出："干脆上人脸识别吧——摄像头一拍，注册时已有照片，比对一下就知道谁来了、坐在哪。"参与度则通过<em>面部表情 + 眼球/视线追踪 + AI 算法</em>来推断。</p>
+  </div>
+
+  <h3>技术能做 ≠ 应该做：四项关键问题</h3>
+
+  <div class="card" style="margin:12px 0">
+    <h5>① 知情同意：同意必须是"真正自愿"的</h5>
+    <ul>
+      <li>收集个人（面部）数据前，必须取得 <strong>informed consent（知情同意）</strong>。</li>
+      <li>学生必须被告知：图像<strong>用于什么目的</strong>、<strong>如何处理</strong>、<strong>谁可以访问</strong>、<strong>保存多久</strong>。</li>
+      <li>同意<strong>不能受胁迫（coerced）</strong>：如果"不同意就扣分 / 退课 / 降级"，那不是同意。</li>
+      <li>说"不"的人<strong>必须被提供合理替代方案</strong>——否则等同于胁迫。</li>
+      <li>注册处（Registrar's Office）曾提案：不同意者课后手工找教授签到，耗时 10–15 分钟。→ <em>隐私专员判定：不可行、不允许</em>，因为这仍构成实质上的强迫。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin:12px 0">
+    <h5>② 偏差与误读：把"不像认真"读成"不认真"</h5>
+    <ul>
+      <li>基于<strong>面部表情</strong>和<strong>视线追踪（gaze tracking）</strong>的参与度指标，会<em>误读神经多样性（neurodivergent）行为</em>。</li>
+      <li>还会误读<strong>文化差异</strong>（例如不同文化中眼神接触习惯不同）与<strong>疲劳状态</strong>。</li>
+      <li>准确率仅 80–90%，且这种不准确会导致<strong>不公平的画像（unfair profiling）</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin:12px 0">
+    <h5>③ 寒蝉效应：为"表演参与"而参与</h5>
+    <ul>
+      <li>学生会感到压力，<strong>为了显得投入而表演投入</strong>，而非真实参与。</li>
+      <li>在<strong>争议性、敏感性讨论</strong>中，这会抑制创造力与表达。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin:12px 0">
+    <h5>④ 生物特征数据安全：泄露后果严重</h5>
+    <ul>
+      <li><strong>面部数据属于生物特征数据（biometric data），极其敏感</strong>。</li>
+      <li>大学须遵守数据保护法：英国 <strong>GDPR</strong>／香港 <strong>PDPO</strong>《个人资料（隐私）条例》／美国 <strong>FERPA</strong>（教育记录）。</li>
+      <li>数据泄露（data breach）会造成严重后果。</li>
+    </ul>
+  </div>
+
+  <h3>如果一定要做：良好实践清单</h3>
+  <div class="grid g2">
+    <div class="card"><h5>🔎 透明度</h5><p>公布清晰政策，允许学生<strong>查阅并质疑</strong>与自己相关的数据。</p></div>
+    <div class="card"><h5>🧑‍🏫 人工监督</h5><p>AI <strong>只作补充，不能替代教师判断</strong>。AI 结果不能直接作为最终结论，须经教师确认。</p></div>
+    <div class="card"><h5>📉 数据最小化</h5><p>只收集必需数据；<strong>最短留存期</strong>，用完即删。</p></div>
+    <div class="card"><h5>🕶 去标识化</h5><p>使用<strong>随机生成标识符</strong>替代姓名，降低可识别性。</p></div>
+  </div>
+  <p>一份合规的政策文件至少应包含这些章节：<strong>目的 / 同意与参与 / 收集与使用 / 透明度与准确性 / 法律合规 / 审查与申诉程序</strong>。</p>
+
+  <h3>利益相关者影响分析（Stakeholder Impact Analysis）</h3>
+  <div class="fig">
+  <svg viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="利益相关者影响矩阵">
+    <rect x="60" y="30" width="600" height="260" fill="none" stroke="#c9cbdd"/>
+    <line x1="360" y1="30" x2="360" y2="290" stroke="#c9cbdd" stroke-dasharray="4 4"/>
+    <line x1="60" y1="160" x2="660" y2="160" stroke="#c9cbdd" stroke-dasharray="4 4"/>
+    <text x="360" y="312" text-anchor="middle" font-size="12.5" fill="#7b8199">受影响程度 →</text>
+    <text x="42" y="160" text-anchor="middle" font-size="12.5" fill="#7b8199" transform="rotate(-90 42 160)">利益 / 关注度 →</text>
+    <text x="80" y="50" font-size="11" fill="#7b8199">低影响 / 高关注</text>
+    <text x="640" y="50" text-anchor="end" font-size="11" fill="#7b8199">高影响 / 高关注</text>
+    <text x="80" y="284" font-size="11" fill="#7b8199">低影响 / 低关注</text>
+    <text x="640" y="284" text-anchor="end" font-size="11" fill="#7b8199">高影响 / 低关注</text>
+
+    <rect x="470" y="70" width="170" height="66" rx="10" fill="#fdecec" stroke="#f0a0a0"/>
+    <text x="555" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">学 生</text>
+    <text x="555" y="114" text-anchor="middle" font-size="11.5" fill="#4a5068">影响最大：隐私 / 自主 / 公平</text>
+    <text x="555" y="128" text-anchor="middle" font-size="11" fill="#7b8199">+ 心理压力与焦虑</text>
+
+    <rect x="440" y="180" width="160" height="60" rx="10" fill="#fff7e8" stroke="#f0c078"/>
+    <text x="520" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">教师 / 教授</text>
+    <text x="520" y="224" text-anchor="middle" font-size="11.5" fill="#4a5068">专业判断被削弱</text>
+
+    <rect x="140" y="80" width="170" height="60" rx="10" fill="#eef0ff" stroke="#c9cbdd"/>
+    <text x="225" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#5b5bd6">校方 / 管理层</text>
+    <text x="225" y="124" text-anchor="middle" font-size="11.5" fill="#4a5068">效率 / 声誉 / 合规</text>
+  </svg>
+  <div class="cap">图 6：大学案例的利益相关者影响矩阵</div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:22%">利益相关者</th><th style="width:39%">收益</th><th style="width:39%">风险 / 受损</th></tr></thead>
+    <tbody>
+      <tr><td><strong>学生</strong></td><td>省去点名时间；理论上更"客观"的出勤记录</td><td><strong>影响最大</strong>：隐私、自主权、公平性受损；持续监控带来压力与焦虑；寒蝉效应抑制创造力和课堂发言；被误读导致不公平画像</td></tr>
+      <tr><td><strong>教师 / 教授</strong></td><td>工作量减轻，考勤自动化</td><td><strong>专业判断被 AI 生成的参与度指标削弱</strong>；师生之间的信任关系被侵蚀</td></tr>
+      <tr><td><strong>校方 / 管理层</strong></td><td>管理效率提升，满足出勤政策要求</td><td>法律责任与合规风险；声誉风险；投入产出不成正比</td></tr>
+    </tbody>
+  </table>
+
+  <div class="box good">
+    <div class="t">✔ 结局：不装了</div>
+    <p>两个现实原因让系统失去意义：<strong>①</strong> 相当多学生（不足半数参与）选择不使用该系统，但学校<em>仍须保留并维护</em>原有考勤方式 → <strong>"提升效率"的初衷根本没实现</strong>；<strong>②</strong> 取得法律意见后，隐私专员认定该同意机制<em>不可行、不被允许</em>。最终该大学决定<strong>不安装</strong>人脸识别考勤系统。</p>
+  </div>
+
+  <div class="box key">
+    <div class="t">◆ 这个案例的方法论价值</div>
+    <p>做 AI 隐私政策文件时，<strong>利益相关者影响分析（stakeholder impact analysis）</strong>是常规动作：① 谁会被影响？② 受到什么影响？③ <strong>采取哪些措施来减轻（mitigate）对利益相关者的潜在负面影响？</strong></p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="s8">
+  <h2><span class="num">08</span>案例 ②：Clearview AI —— 公开 ≠ 可用</h2>
+  <p class="lead">30 亿张"公开"照片，能否被任意抓取建库？</p>
+
+  <div class="grid g3">
+    <div class="card"><h5>公司</h5><p>美国 Clearview AI，开发人脸识别工具</p></div>
+    <div class="card"><h5>做法</h5><p>从公开网站与社交平台<strong>抓取超 30 亿张</strong>照片，建成巨型人脸库</p></div>
+    <div class="card"><h5>能力</h5><p>给一张照片 → AI 自动匹配出这个人是谁，供执法等用途</p></div>
+  </div>
+
+  <h3>为什么违法：三个核心论点</h3>
+  <ol class="steps">
+    <li><strong>公开可见 ≠ 同意被抓取。</strong>你把照片传到 Instagram，别人可以看，但<em>你从未同意别人截取你的照片</em>并用于其他用途。</li>
+    <li><strong>目的外使用。</strong>照片被转成了<strong>生物特征数据</strong>用于身份识别——完全偏离了发布照片的原初目的。</li>
+    <li><strong>缺乏透明度。</strong>被采集者不知道自己的照片被拿走、被谁用、用于何处，也没有任何申诉途径。</li>
+  </ol>
+
+  <div class="box bad">
+    <div class="t">✖ 更严重的后果</div>
+    <p>这个数据库可被<strong>政府或私人实体用于大规模监控（mass surveillance）</strong>；叠加人脸识别<em>本身的高错误率与偏见</em>，公平性问题再次浮现。</p>
+  </div>
+
+  <h3>处罚与执行困境</h3>
+  <div class="grid g2">
+    <div class="card">
+      <h5><span class="tag d">英国</span> ICO 罚款</h5>
+      <p>依英国版 GDPR 被判处罚款 <strong>750 万英镑</strong>；理由之一是系统抓取了英国居民的图像。</p>
+    </div>
+    <div class="card">
+      <h5><span class="tag d">美国</span> 伊利诺伊州 BIPA</h5>
+      <p>依《生物特征信息隐私法》集体诉讼，最终以 <strong>5170 万美元</strong>和解（并涉及公司股权安排）。</p>
+    </div>
+    <div class="card">
+      <h5><span class="tag w">欧盟多国</span> 陆续处罚</h5>
+      <p>希腊、法国、意大利等多个欧盟国家也对其作出处罚。<span class="note">（转写稿中的具体欧元数字识别不清，不建议记忆）</span></p>
+    </div>
+    <div class="card">
+      <h5><span class="tag">执行难题</span> 域外管辖</h5>
+      <p>Clearview 位于美国，主张自己不在英国／欧盟境内运营。欧盟法虽有<strong>域外效力（extra-territorial）</strong>，对处理欧洲公民数据的公司具有约束力，但<em>实际上难以强制执行</em>。</p>
+    </div>
+  </div>
+
+  <div class="box key">
+    <div class="t">◆ 这个案例要记的结论</div>
+    <p>即使数据出现在<strong>公共场所 / 公开网络</strong>，抓取并建立人脸库仍<strong>违反数据收集原则</strong>：因为没有同意，且<em>不是用于原初目的</em>。同时它暴露了跨境执法的现实困境——法律有域外效力，但没有域外执行力。</p>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="s9">
+  <h2><span class="num">09</span>智慧城市：隐私与安全的天平</h2>
+  <p class="lead">本课最大的辩论题，也是期末讨论的高频题型。</p>
+
+  <h3>智慧城市里有什么</h3>
+  <div class="grid g4">
+    <div class="card"><h5>📹 AI + CCTV</h5><p>智能闭路电视</p></div>
+    <div class="card"><h5>🙂 人脸识别</h5><p>身份确认与追踪</p></div>
+    <div class="card"><h5>🚗 车牌识别</h5><p>车辆轨迹记录</p></div>
+    <div class="card"><h5>🌡 环境与人群传感器</h5><p>实时行为监测</p></div>
+  </div>
+
+  <div class="fig">
+  <svg viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="隐私与安全天平">
+    <line x1="380" y1="60" x2="380" y2="110" stroke="#4a5068" stroke-width="4"/>
+    <line x1="200" y1="110" x2="560" y2="110" stroke="#4a5068" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="380" cy="104" r="10" fill="#5b5bd6"/>
+    <polygon points="270,110 470,110 470,160 270,160" fill="#eef0ff" stroke="#5b5bd6" stroke-width="2"/>
+    <text x="370" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#5b5bd6">平 衡 点</text>
+    <line x1="200" y1="110" x2="200" y2="200" stroke="#c9cbdd" stroke-width="2"/>
+    <line x1="560" y1="110" x2="560" y2="200" stroke="#c9cbdd" stroke-width="2"/>
+    <rect x="120" y="200" width="160" height="56" rx="10" fill="#e8f6ee" stroke="#9ad3b0"/>
+    <text x="200" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#0f9d58">隐私 PRIVACY</text>
+    <text x="200" y="243" text-anchor="middle" font-size="11.5" fill="#4a5068">匿名性 / 自主 / 自由</text>
+    <rect x="480" y="200" width="160" height="56" rx="10" fill="#fff7e8" stroke="#f0c078"/>
+    <text x="560" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706">安全 SECURITY</text>
+    <text x="560" y="243" text-anchor="middle" font-size="11.5" fill="#4a5068">治安 / 应急 / 效率</text>
+    <text x="380" y="278" text-anchor="middle" font-size="12.5" fill="#7b8199">核心伦理困境：市民究竟要为"更大的安全"牺牲多少隐私？</text>
+  </svg>
+  <div class="cap">图 7：智慧城市的中心困境</div>
+  </div>
+
+  <h3>智慧城市带来的收益（支持方）</h3>
+  <ul>
+    <li><strong>交通高效</strong>：实时感知路况，告别"没车却一直红灯"的空等。</li>
+    <li><strong>降低能耗</strong>：优化能源与资源投入。</li>
+    <li><strong>公共安全提升</strong>：犯罪率下降、反社会行为减少、应急响应更快。</li>
+    <li><strong>城市规划优化</strong>：用数据改善基础设施与公共空间。</li>
+  </ul>
+
+  <h3>但代价是什么</h3>
+  <div class="grid g2">
+    <div class="card"><h5>🕸 全天候监控网络</h5><p>结果是实质形成了<em>pervasive, always-on surveillance network</em>——无处不在、永不关闭的监控网，融合人脸识别 + 行为分析 + 预测性监控 + 大规模数据采集。</p></div>
+    <div class="card"><h5>👤 失去"实际匿名性"</h5><p>practical anonymity —— 你出门就必然被记录，隐私基本消失或被大幅限制；<strong>政府获得前所未有的可见度</strong>。</p></div>
+    <div class="card"><h5>🔁 监控被常态化</h5><p>normalization of surveillance：人们渐渐习惯，系统被复制到各处，再无人追问。</p></div>
+    <div class="card"><h5>🚫 无法有意义退出</h5><p>你可以退出社交平台，但<strong>无法退出你居住与工作的城市</strong>。 consent 变成被迫的 consent。</p></div>
+    <div class="card"><h5>❄ 寒蝉效应</h5><p>自我审查、减少公共参与、表达自由受限、日常行为被改变。</p></div>
+    <div class="card"><h5>⚖ 不平等的误识负担</h5><p>系统对某些人口群体错误率更高 → 这些群体<strong>不成比例地</strong>承受盘查、标记与关注。这不公平。</p></div>
+    <div class="card"><h5>🔀 功能蔓延 Function Creep</h5><p>为 A 目的收集的数据，后来被用于 B 目的（员工监控、政治管理、保险画像……）。<strong>这违反目的限制原则</strong>，却是现实中最常见的。</p></div>
+    <div class="card"><h5>🏛 权力集中</h5><p>政府机构、技术供应商、私人承包商掌握巨大的信息权力。例如美国部分辖区已<strong>禁止联邦机构采购某些厂商的摄像头</strong>，担心数据回流风险。</p></div>
+  </div>
+
+  <h3>智慧城市利益相关者总表</h3>
+  <table>
+    <thead><tr><th style="width:18%">利益相关者</th><th style="width:41%">收益 Benefits</th><th style="width:41%">风险 Risks</th></tr></thead>
+    <tbody>
+      <tr><td><strong>公民</strong></td><td>更安全的街道、更好的环境、更快的应急响应与公共服务</td><td>隐私减少、被持续监控、潜在误识；表达自我时始终不自在</td></tr>
+      <tr><td><strong>政府</strong></td><td>态势感知提升、资源优化配置、运营效率提高</td><td>公众强烈反弹、法律挑战、信任流失；<strong>未来政府可能滥用</strong></td></tr>
+      <tr><td><strong>执法部门</strong></td><td>调查更快、证据收集更高效、犯罪侦测能力提升</td><td>过度依赖 AI 反而使警务效能下降；偏见性结果；<strong>出错时谁负责的问责争议</strong></td></tr>
+      <tr><td><strong>企业 / 商户</strong></td><td>更安全的商业区（顾客更愿来）、更好的交通、盗窃减少（威慑效应）</td><td>顾客因顾虑监控而不愿到访；"这家店到处是摄像头、不尊重隐私"的声誉风险</td></tr>
+      <tr><td><strong>技术供应商 / 承包商</strong></td><td>长期合同、商业机会、"创新城市"标杆形象</td><td>伦理批评、声誉损害；<strong>若系统被攻破造成数据泄露，未来可能承担连带责任</strong></td></tr>
+      <tr><td><strong>社会整体</strong></td><td>更好的城市管理、基础设施规划、公共安全提升</td><td>监控被<strong>常态化并被复制到各处</strong>；因寒蝉效应丧失个人自由</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10</span>如果你是供应商：三种立场</h2>
+  <p class="lead">课堂核心思辨题——没有标准答案，但要有能站住脚的伦理论证。</p>
+
+  <p>假设你的公司有能力为智慧城市提供监控设备与算法。你至少有<strong>三个立场</strong>可选，每个都需要自圆其说。（现实中确有 AI 公司公开承诺<em>不承接军事 / 武器类项目</em>，就是立场二的实例。）</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <h5><span class="tag g">立场一</span> 接：技术中立</h5>
+      <ul>
+        <li>监控技术、互联网本身是<strong>中立</strong>的。</li>
+        <li>用于智慧城市能带来犯罪下降、公共安全、更好的交通与应急。</li>
+        <li><strong>伦理责任在于系统如何被治理</strong>；我只是供应商，治理不是我的事。</li>
+        <li>而且：<em>"我不做，别人也会做"</em>——拒绝也阻止不了监控发生。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5><span class="tag d">立场二</span> 拒：风险不可接受</h5>
+      <ul>
+        <li>有些项目<strong>无论政府如何承诺，风险都不可接受</strong>。</li>
+        <li>这个工具太强大，而我无法确认会被如何治理。</li>
+        <li>存在<strong>人权侵害</strong>、<strong>缺乏有意义的公民同意</strong>、数据被<strong>未经授权使用</strong>的可能。</li>
+        <li>结论：<strong>社会风险 > 商业利益，某些商业机会应当被放弃</strong>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5><span class="tag w">立场三</span> 有条件接受（推荐）</h5>
+      <ul>
+        <li>只有在<strong>写入严格保障条款</strong>的合同下才交付。</li>
+        <li>不相信口头承诺——"拿合同给我看"。</li>
+        <li>把隐私、问责与个人权利保护<strong>从一开始就内建进系统</strong>。</li>
+        <li>最精细、最能平衡权利与收益的方案。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>立场三：必须写进合同的七项保障</h3>
+  <ol class="steps">
+    <li><strong>不做持续性人脸识别</strong> —— 只在必要时按需使用，而非常年全天候开启。</li>
+    <li><strong>独立监督委员会</strong>（independent oversight board）—— 确认操作是否合规合法。</li>
+    <li><strong>定期公开透明报告</strong> —— 向公民说明：收集了什么数据、用于什么、准确率如何。</li>
+    <li><strong>数据最小化</strong> —— 不收集超出完成工作所需的数据。</li>
+    <li><strong>限定留存期</strong> —— 需要多久就存多久，不需要就删。<em>不能说"留着说不定以后用得上"</em>——这直接违反最小化原则。</li>
+    <li><strong>全系统独立审计</strong> —— 对整个系统与运营进行独立审计。</li>
+    <li><strong>公民申诉机制</strong> —— 被摄像头判定超速 / 闯红灯等，必须能申诉并查看证据；同时<strong>对数据的二次使用（secondary use）设明确法律限制</strong>。</li>
+  </ol>
+
+  <div class="box bad">
+    <div class="t">✖ 讲师的当头棒喝："我不做别人也会做"不是有效理由</div>
+    <p>类比：<em>"这里这么多人，反正我不偷别人也会偷"</em>——这不构成你偷东西的理由。同理，<strong>"我不接这单别人也会接"</strong>并不能免除你的伦理责任。否则就没有任何人会克制自己不去作恶。</p>
+  </div>
+
+  <hr>
+  <h3>课堂终极讨论题：哪个城市更危险？</h3>
+  <div class="grid g2">
+    <div class="card"><h5>A：看不见的城市</h5><p>监控不足，<strong>无力保护市民</strong>。政府有保障安全的基本义务；社会不安全、不稳定时，<em>没有任何人能真正行使权利</em>。</p></div>
+    <div class="card"><h5>B：什么都看得见的城市</h5><p>监控无处不在，一切尽收眼底。市民失去匿名性、自主与自由，且数据可能被未来政府滥用。</p></div>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠ 讲师给出的思考框架（没有标准答案）</div>
+    <ul>
+      <li>在<strong>绝大多数城市</strong>，答案既不是全盘接受也不是全盘拒绝——<strong>政府有保护民众免受犯罪伤害的伦理责任</strong>。</li>
+      <li>有伦理的城市 = <em>"利用技术提升公共安全，同时通过强治理与问责机制，保护市民的隐私、自主与公民自由"</em>的城市。</li>
+      <li><strong>边际权衡</strong>：把犯罪率从 1% 降到 0.1%，可能需要监控力度成倍增加——这值得吗？平衡点取决于<strong>共同体自身的优先排序</strong>。</li>
+      <li>讲师亲历：伦敦、纽约治安迅速恶化，<em>轻微财产犯罪（损失低于一定金额）甚至不再被调查</em>；伦敦市中心在恐怖袭击之后摄像头已近乎全覆盖。这确实是真实存在的安全诉求。</li>
+      <li>但结论仍然是：<strong>监控必须始终受到第三方监督与法律保障的约束，以防止滥用</strong>。这才是我们此前反复讨论"问责原则"的意义所在。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <h2><span class="num">11</span>GDPR：七项原则 + 六项合法基础</h2>
+  <p class="lead">硬知识点，务必逐条背下。</p>
+
+  <h3>Article 5：七项数据处理原则</h3>
+  <div class="grid g2">
+    <div class="card"><h5>1️⃣ 合法、公平、透明</h5><p><em>Lawfulness, Fairness, Transparency</em>。公平 = 以尊重个人权利与合理预期的方式处理，不误导、不欺骗，不做出当事人预期不到的侵扰性使用。</p></div>
+    <div class="card"><h5>2️⃣ 目的限制</h5><p><em>Purpose limitation</em>。必须为<strong>特定目的</strong>而收集，不能"先收着，说不定以后用得上"，也不能用于无关活动。</p></div>
+    <div class="card"><h5>3️⃣ 数据最小化</h5><p><em>Data minimisation</em>。只收集<strong>达成目的所必需的最少数据</strong>；多收即违规。</p></div>
+    <div class="card"><h5>4️⃣ 准确性</h5><p><em>Accuracy</em>。有责任保持个人数据<strong>准确并及时更新</strong>；数据变了就要更新。</p></div>
+    <div class="card"><h5>5️⃣ 存储限制</h5><p><em>Storage limitation</em>。保存期限<strong>不超过实现目的所需</strong>，用完即处理。</p></div>
+    <div class="card"><h5>6️⃣ 完整性与保密性</h5><p><em>Integrity &amp; Confidentiality</em>。要有安全措施保障数据完整与保密，例如<strong>数据入库即加密</strong>。</p></div>
+  </div>
+
+  <div class="box key" style="margin-top:6px">
+    <div class="t">7️⃣ 问责制 Accountability —— 最容易被忽略、也最重要</div>
+    <p>持有数据的组织必须<strong>通过遵守所有原则来证明自己的问责</strong>。关键在<strong>举证责任倒置</strong>：</p>
+    <p>普通刑法思路是"检方证明你有罪"；而在数据保护下，<strong>不是别人证明你违规，而是你必须用文档证明自己合规</strong>。你必须拿出正确的文档与记录，证明你确实受这些原则约束。这是一种<em>主动的、持续的责任</em>。</p>
+  </div>
+
+  <h3>六项合法处理基础（Art. 6）</h3>
+  <p>要让处理个人数据合法，<strong>至少必须满足以下六项之一</strong>，否则处理个人数据即属违法。组织还必须<strong>记录并论证</strong>自己所依据的是哪一项。</p>
+  <div class="grid g3">
+    <div class="card"><h5>① 同意 Consent</h5><p>数据主体给出明确许可。绝大多数场景依赖此项。</p></div>
+    <div class="card"><h5>② 合同 Contract</h5><p>为与个人订立/履行合同所必需（需了解必要的基本信息）。</p></div>
+    <div class="card"><h5>③ 法律义务 Legal obligation</h5><p>特定法律要求提供身份等信息（如社保号）。</p></div>
+    <div class="card"><h5>④ 重大利益 Vital interests</h5><p>为保护某人的生命而必需，不常见但确实存在。</p></div>
+    <div class="card"><h5>⑤ 公共任务 Public task</h5><p>履行公共职能、公共利益相关的官方职务；公职人员部分信息依法须公开（源于问责原则）。</p></div>
+    <div class="card"><h5>⑥ 合法利益 Legitimate interests</h5><p>控制者或第三方的合法利益，且<strong>不被数据主体的权利所压倒</strong>。</p></div>
+  </div>
+
+  <h3>敏感数据：规则陡然收紧</h3>
+  <div class="box bad">
+    <div class="t">✖ 特殊类别数据（Sensitive data）</div>
+    <p><strong>生物特征数据</strong>（用于身份识别的人脸等）、<strong>健康数据 / 医疗记录</strong>、<strong>性生活与性取向</strong>等——因为误用会导致歧视与伤害，被列为特别敏感。</p>
+    <p>对这类数据，前面提到的<em>一般性"合法利益"基础不再足够</em>；必须有<strong>明确同意（explicit consent）</strong>，或落入<strong>立法明确列出的特定例外</strong>，否则极易违反 GDPR。</p>
+  </div>
+
+  <h4>敏感数据的例外类别（须同时配套保障措施）</h4>
+  <div class="grid g2">
+    <div class="card"><h5>同意</h5><p>如患者同意参与医学研究</p></div>
+    <div class="card"><h5>就业与法律义务</h5><p>雇佣关系与法定义务场景</p></div>
+    <div class="card"><h5>生命与安全</h5><p>保护生命与人身安全</p></div>
+    <div class="card"><h5>医疗与公共卫生</h5><p>医疗保健与公共卫生目的</p></div>
+  </div>
+  <p>此外还有<strong>公共利益的档案 / 研究用途</strong>等。但即便落入例外，组织仍必须落实：<strong>透明度、数据最小化、安全控制与人工监督</strong>，在实现社会利益的同时保护个人权利。</p>
+
+  <h4>无需同意也可处理的常见例外（合法利益场景）</h4>
+  <p>反欺诈、网络安全与 IT 安全、保障与改进网站功能、评估信用状况、保护财产/健康/生命、为法律索赔获取个人信息、内部行政目的等。</p>
+
+  <div class="box good">
+    <div class="t">✔ 透明度的具体要求（答题时的得分点）</div>
+    <p>必须清晰告知：<strong>收集了什么数据 · 为什么收集 · 将如何使用 · 会与谁共享 · 保留多久</strong>，并告知用户其所享有的权利（如<strong>查阅权、更正权</strong>）。且这些告知必须<em>易于获取、易于理解</em>，不得有误导或欺骗。</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <h2><span class="num">12</span>监控资本主义 Surveillance Capitalism</h2>
+  <p class="lead">由 Shoshana Zuboff 推广的概念：免费服务的真实价格。</p>
+
+  <div class="box key">
+    <div class="t">◆ 定义</div>
+    <p>一种商业模式：企业提供<strong>免费或低成本的数字服务</strong>，同时<em>大规模收集用户数据 → 分析数据 → 把由此产生的洞察转化为经济价值</em>（用于预测与定向广告等）。</p>
+    <p>你要成为会员、填写个人信息、勾选"允许追踪我的使用情况"。<strong>服务是免费的，但你的个人数据往往就是被出售的产品的一部分。</strong></p>
+  </div>
+
+  <div class="fig">
+  <svg viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="监控资本主义自我强化循环">
+    <defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#8b5cf6"/></marker>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5b5bd6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+    <circle cx="380" cy="125" r="86" fill="none" stroke="#c9cbdd" stroke-dasharray="5 5"/>
+    <text x="380" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#5b5bd6">自我强化循环</text>
+
+    <rect x="60" y="42" width="180" height="56" rx="10" fill="url(#g4)"/>
+    <text x="150" y="66" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">① 收集更多数据</text>
+    <text x="150" y="86" text-anchor="middle" fill="#e8e6ff" font-size="11.5">搜索/浏览/位置/点击</text>
+
+    <rect x="520" y="42" width="180" height="56" rx="10" fill="url(#g4)"/>
+    <text x="610" y="66" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">② AI 预测更准</text>
+    <text x="610" y="86" text-anchor="middle" fill="#e8e6ff" font-size="11.5">识别模式与偏好</text>
+
+    <rect x="520" y="152" width="180" height="56" rx="10" fill="url(#g4)"/>
+    <text x="610" y="176" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">③ 更多收入</text>
+    <text x="610" y="196" text-anchor="middle" fill="#e8e6ff" font-size="11.5">定向广告 / 个性化推荐</text>
+
+    <rect x="60" y="152" width="180" height="56" rx="10" fill="url(#g4)"/>
+    <text x="150" y="176" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">④ 更多用户</text>
+    <text x="150" y="196" text-anchor="middle" fill="#e8e6ff" font-size="11.5">服务更好 / 更"懂你"</text>
+
+    <path d="M 242 62 A 100 100 0 0 1 518 62" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar4)"/>
+    <path d="M 618 100 L 618 150" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar4)"/>
+    <path d="M 518 190 A 100 100 0 0 1 242 190" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar4)"/>
+    <path d="M 142 150 L 142 100" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#ar4)"/>
+    <text x="380" y="240" text-anchor="middle" font-size="12.5" fill="#7b8199">更多数据 → 更好预测 → 更多收入 → 更多用户 → 更多数据……</text>
+  </svg>
+  <div class="cap">图 8：监控资本主义的自我强化循环</div>
+  </div>
+
+  <h3>AI 让推断能力发生质变</h3>
+  <div class="grid g2">
+    <div class="card"><h5>早期数字广告</h5><p>主要依赖<strong>简单的人口统计信息</strong>（年龄、性别、地区）。</p></div>
+    <div class="card"><h5>现代 AI 推断</h5><p>可推断出<strong>政治倾向、情绪状态、消费习惯、健康关切、感情状态、人格特征</strong>——这些你从未主动披露过。</p></div>
+  </div>
+
+  <div class="box bad">
+    <div class="t">✖ 推断问题 Inference Problem</div>
+    <p>隐私研究者所称的 <em>inference problem</em>：<strong>即便用户从未直接披露敏感信息，AI 也能从看似无害的数据中推断出来。</strong></p>
+    <ul>
+      <li><strong>位置模式 → 宗教信仰</strong>：你总去某个区域的教堂，就能推断你的信仰。</li>
+      <li><strong>购物行为 → 健康状况</strong>：常买某类商品，可推断健康情况。</li>
+      <li><strong>社交互动 → 政治倾向</strong>：常去某类平台或政治群组，可推断立场。</li>
+    </ul>
+    <p>关键在于：<strong>你对这些数据被收集、被追踪、被推断毫不知情。</strong></p>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠ 健身 App 的例子</div>
+    <p>Fitbit / 小米运动 / Garmin / Apple Watch 等：用户的预期只是"记录我的运动"，但公司可以据此分析<strong>位置数据、运动模式、睡眠情况、App 使用习惯</strong>，构建详细的行为画像用于广告。</p>
+    <p>你获得了有用的服务，但<strong>你的个人数据在不知不觉中被提取，成为商业价值的来源。</strong></p>
+  </div>
+
+  <h3>根本性张力（答题必写）</h3>
+  <table>
+    <thead><tr><th style="width:50%">监控资本主义的商业模式</th><th style="width:50%">AI 隐私原则</th></tr></thead>
+    <tbody>
+      <tr><td>激励企业<strong>尽可能多收集数据</strong></td><td>要求<strong>限制收集</strong>（数据最小化）</td></tr>
+      <tr><td>把数据<strong>货币化</strong>，追求经济价值最大化</td><td>要求<strong>保护个人自主权</strong></td></tr>
+      <tr><td>依赖信息不对称获利</td><td>要求<strong>提升透明度</strong></td></tr>
+      <tr><td>掌握用户画像与弱点</td><td>要求<strong>赋予个人对自身信息的实质控制权</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box key">
+    <div class="t">◆ 核心伦理追问</div>
+    <p>"用免费服务换取数据"，是<strong>公平的市场交换</strong>吗？由于<em>信息与权力的不对等</em>，用户根本不理解这些数据会被做出什么推断、如何被有效利用，因此<strong>无法给出真正有意义的知情同意</strong>。这公平吗？这合乎伦理吗？</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <h2><span class="num">13</span>Meta（Facebook）与 Google 案例</h2>
+  <p class="lead">监控资本主义撞上数据保护法的两个实战判例。</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h5><span class="tag d">案例 A</span> Facebook / Cambridge Analytica</h5>
+      <ul>
+        <li>Facebook 免费使用，但<strong>收集海量用户数据</strong>，并允许第三方在后台收集数据——<em>不仅收集安装者的数据，还收集其大量好友的数据</em>。</li>
+        <li>这些数据据称被一家<strong>政治咨询公司</strong>用于构建画像、进行<strong>定向政治信息投放</strong>。</li>
+        <li>影响范围：<strong>最多 8700 万 Facebook 用户</strong>。</li>
+        <li>手法：识别那些"容易被说服、立场摇摆"的中间选民，用精心构建的定向信息去影响他们。</li>
+        <li>2019 年美国 <strong>FTC</strong> 以"在用户控制自身个人信息的能力上<strong>欺骗用户</strong>"为由，对其处以<strong>巨额罚款</strong>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5><span class="tag w">案例 B</span> Google</h5>
+      <ul>
+        <li>搜索等服务免费，但公司收集大量个人数据用于<strong>定向广告</strong>——否则公司靠什么生存？</li>
+        <li>在<strong>法国</strong>等地依 GDPR 被处罚，问题包括：<strong>缺乏透明度、信息不充分、广告个性化的同意无效</strong>（invalid consent）。</li>
+        <li>在香港等地也需<strong>调整政策</strong>以满足监管要求。</li>
+        <li>启示：即便写了清晰详尽的政策，<em>用户究竟会不会看、能不能读懂</em>，仍然是"有意义同意"绕不开的难题。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box key">
+    <div class="t">◆ 两个案例共同说明了什么</div>
+    <p>监控资本主义的商业模式<strong>与数据保护原则存在结构性冲突</strong>：企业有强烈动机<em>尽量多收数据、尽量深度货币化</em>；而隐私法要求<em>限制收集、提升透明、赋予个人实质控制权</em>。</p>
+    <p>企业在"最大化数据的经济价值"与"受法律约束"之间被两头拉扯——<strong>这正是数据保护法规在 AI 经济中至关重要的原因</strong>。</p>
+  </div>
+
+  <div class="box warn">
+    <div class="t">⚠ 一个容易答错的细节</div>
+    <p>Facebook 案的关键<strong>不是</strong>"Facebook 直接把用户数据卖掉了"，而是它<em>向第三方提供了"预测和影响人群"的能力</em>：第三方得以识别易被操纵的脆弱人群，并对其进行定向信息投放。</p>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <h2><span class="num">14</span>自测题（点击展开答案）</h2>
+  <p class="lead">建议先凭记忆作答，再对照。</p>
+
+  <details><summary>Q1　"合规"与"合乎伦理"的区别是什么？为什么组织只盯着合规是不够的？</summary>
+  <div class="ans">法律（如 GDPR）设定的是<strong>最低标准</strong>，不遵守会立即面临处罚。一个系统可以在技术上完全合规，却依然存在伦理问题（损害隐私、公民自由）。伦理追问的是<strong>什么是对的、什么是负责任的</strong>，要求的是<strong>高于法律的更高标准</strong>。在 AI 监控时代，大量问题已溢出合规范畴（是否该收集、是否相称、未来是否会被滥用）。</div></details>
+
+  <details><summary>Q2　讲师说"AI 进步的最大危险"是什么？请完整表述。</summary>
+  <div class="ans">不在于<strong>今天</strong>有人在监视我们，而在于<strong>明天</strong> AI 让组织机构能够以<em>前所未有的规模</em>去<strong>了解（know）、预测（predict）并影响（influence）</strong>我们。</div></details>
+
+  <details><summary>Q3　面对 AI 监控系统，应先提出的五个问题是什么？</summary>
+  <div class="ans">①到底该不该收集这些数据？②监控是否与风险<strong>相称</strong>（比例原则）？③未来是否会被<strong>滥用</strong>？④被监控者是否<strong>知情</strong>、是否有<strong>有意义的退出机制</strong>？⑤持续监控会如何<strong>改变人本身</strong>？</div></details>
+
+  <details><summary>Q4　什么是"寒蝉效应"（Chilling Effect）？它区别于一般威慑的关键点是什么？</summary>
+  <div class="ans">人在意识到自己随时被注视后产生<strong>自我审查</strong>，进而减少参与、限制表达、改变日常行为。关键点：<strong>它不是阻止违法行为，而是让人连完全合法、本属自由的事也不去做了</strong>——基本自由被悄悄拿走。</div></details>
+
+  <details><summary>Q5　监控的"三级跳"是什么？为什么"预测"本身就会造成伤害？</summary>
+  <div class="ans"><strong>观看（采集识别）→ 预测（推断行为与想法）→ 先发制人（限制、拦截、剥夺机会）</strong>。预测造成伤害是因为：①推断可能<strong>出错或带有偏见</strong>；②它会在你<em>从未设想的场景</em>里被用来对你做决定；③受影响的是你的<strong>机会</strong>（工作、职位）；④组织以"风险管理"为名，实际上<strong>限制了你的自由</strong>。</div></details>
+
+  <details><summary>Q6　"说服"与"操纵"的界限在哪里？何谓"助推"？</summary>
+  <div class="ans"><strong>说服</strong>：给你完整的选项，让你自己分析判断。<strong>操纵</strong>：只提供<em>部分信息</em>，利用你的人格特征与心理弱点，把你推向<strong>别人希望你做出</strong>的选择——而且你以为自己在自主决定。<strong>助推（nudging）</strong>则是介于其间、被一点一点推向某个决定、购买或信念的过程。</div></details>
+
+  <details><summary>Q7　大学人脸识别案例中，"有效的知情同意"需要满足哪些条件？为什么注册处的方案被否决？</summary>
+  <div class="ans">须满足：①<strong>充分知情</strong>（用途、处理方式、访问者、保存期限）；②<strong>真正自愿、不受胁迫</strong>（不同意不得被扣分/退课/降级）；③<strong>提供合理替代方案</strong>。<br>注册处方案要求不同意者课后手工签到 10–15 分钟，<strong>隐私专员判定不可行、不被允许</strong>——因为这种"替代"负担过重，实质上仍是强迫，同意因而不自愿。</div></details>
+
+  <details><summary>Q8　大学案例中，AI 参与度评估为什么会产生"不公平画像"？</summary>
+  <div class="ans">基于<strong>面部表情</strong>与<strong>视线追踪</strong>的指标会<strong>误读神经多样性（neurodivergent）行为</strong>、<strong>文化差异</strong>（如眼神接触习惯）以及<strong>疲劳状态</strong>；准确率仅 80–90%，且不准确并非均匀分布，从而导致 unfair profiling。</div></details>
+
+  <details><summary>Q9　Clearview AI 案：为什么"公开可见的照片"也不能随意抓取？</summary>
+  <div class="ans">因为①<strong>公开可见 ≠ 同意被抓取</strong>；②抓取后转为<strong>生物特征数据</strong>用于身份识别，属于<strong>目的外使用</strong>；③对数据主体<strong>缺乏透明度</strong>与申诉途径；④该库可被政府或私人实体用于<strong>大规模监控</strong>，叠加高错误率与偏见，公平性存疑。<br>处罚：英国 ICO <strong>750 万英镑</strong>；美国伊利诺伊州 BIPA 以 <strong>5170 万美元</strong>和解；多个欧盟国家亦有处罚。<strong>执行困境</strong>：欧盟法有域外效力但缺乏域外执行力。</div></details>
+
+  <details><summary>Q10　智慧城市中，为什么"同意"原则会失效？</summary>
+  <div class="ans">因为公民<strong>无法有意义地退出（meaningfully opt out）</strong>：你可以退出某个社交平台，但无法退出你居住、工作、通勤必经的城市。因此 consent 变成<strong>被迫的同意</strong>——这可能在法律上成立，却在伦理上站不住脚。</div></details>
+
+  <details><summary>Q11　作为供应商，立场三"有条件接受"要求写入合同的保障条款有哪些？（至少列出 5 项）</summary>
+  <div class="ans">①<strong>不做持续性人脸识别</strong>，仅按需使用；②设立<strong>独立监督委员会</strong>；③定期发布<strong>公开透明报告</strong>（收集什么、用于什么、准确率）；④<strong>数据最小化</strong>；⑤<strong>限定留存期</strong>（不得"留着以后可能用"）；⑥<strong>全系统独立审计</strong>；⑦<strong>公民申诉机制</strong>，并对数据的<strong>二次使用</strong>设明确法律限制。</div></details>
+
+  <details><summary>Q12　GDPR 第七项原则"问责制"特殊在哪里？六项合法处理基础是哪六项？</summary>
+  <div class="ans"><strong>问责制</strong>特殊在<strong>举证责任倒置</strong>：不是由他人证明你违规，而是<strong>你必须用文档主动证明自己合规</strong>，且需持续做到。<br><strong>六项合法基础</strong>：同意 Consent、合同 Contract、法律义务 Legal obligation、重大利益 Vital interests、公共任务 Public task、合法利益 Legitimate interests。至少满足其一，否则处理个人数据违法，且组织须记录并论证所依据的基础。</div></details>
+
+  <details><summary>Q13　什么是"推断问题"（Inference Problem）？举三个例子。</summary>
+  <div class="ans">即便用户<strong>从未直接披露</strong>敏感信息，AI 也能从看似无害的数据中<strong>推断</strong>出来，而用户对此毫不知情。<br>例子：①<strong>位置模式 → 宗教信仰</strong>（常去某教堂）；②<strong>购物行为 → 健康状况</strong>；③<strong>社交互动 → 政治倾向</strong>。</div></details>
+
+  <details><summary>Q14　监控资本主义与 AI 隐私原则之间的"根本性张力"是什么？</summary>
+  <div class="ans">商业模式激励企业<strong>尽可能多收集数据并货币化</strong>（更多数据→更好预测→更多收入→更多用户的自我强化循环）；而隐私法要求<strong>限制收集、提升透明度、保护自主权、赋予个人实质控制权</strong>。两者方向相反，形成结构性冲突。</div></details>
+
+  <details><summary>Q15　"我不做，别人也会做"为什么不是一个有效的伦理理由？</summary>
+  <div class="ans">讲师用类比反驳：<em>"这里人这么多，反正我不偷别人也会偷"</em>——这不构成偷东西的理由。同理，"我不接单别人也会接"不能免除伦理责任；否则没有任何人会克制自己不去作恶。此外该理由在事实上也站不住：你退出并不会阻止系统被建成。</div></details>
+</section>
+
+<!-- 15 -->
+<section id="s15">
+  <h2><span class="num">15</span>中英术语对照表</h2>
+  <p class="lead">答题时写英文术语会更专业。</p>
+  <div class="terms">
+    <div class="term"><b>GDPR</b><span>General Data Protection Regulation 通用数据保护条例</span></div>
+    <div class="term"><b>PDPO</b><span>香港《个人资料（隐私）条例》</span></div>
+    <div class="term"><b>FERPA</b><span>美国《家庭教育权利与隐私权法案》</span></div>
+    <div class="term"><b>BIPA</b><span>美国伊利诺伊州《生物特征信息隐私法》</span></div>
+    <div class="term"><b>ICO</b><span>英国信息专员办公室（监管机构）</span></div>
+    <div class="term"><b>Biometric data</b><span>生物特征数据（人脸等），属敏感数据</span></div>
+    <div class="term"><b>Informed consent</b><span>知情同意；须充分知情 + 真正自愿</span></div>
+    <div class="term"><b>Explicit consent</b><span>明确同意（敏感数据所需，标准更高）</span></div>
+    <div class="term"><b>Data minimisation</b><span>数据最小化：只收必需的最少数据</span></div>
+    <div class="term"><b>Purpose limitation</b><span>目的限制：不得用于收集目的之外</span></div>
+    <div class="term"><b>Storage limitation</b><span>存储限制：不超必要期限</span></div>
+    <div class="term"><b>Accountability</b><span>问责制：举证责任倒置，须自证合规</span></div>
+    <div class="term"><b>Function creep</b><span>功能蔓延：数据被挪作他用</span></div>
+    <div class="term"><b>Secondary use</b><span>二次使用：非原初目的的再使用</span></div>
+    <div class="term"><b>Chilling effect</b><span>寒蝉效应：因被注视而自我审查</span></div>
+    <div class="term"><b>Practical anonymity</b><span>实际匿名性：在公共空间不被识别的可能</span></div>
+    <div class="term"><b>Proportionality</b><span>比例原则：监控力度须与风险相称</span></div>
+    <div class="term"><b>Preemption</b><span>先发制人：基于预测提前限制当事人</span></div>
+    <div class="term"><b>Nudging</b><span>助推：一点一点引向特定选择</span></div>
+    <div class="term"><b>Manipulation</b><span>操纵：利用弱点与片面信息替你选择</span></div>
+    <div class="term"><b>Data broker</b><span>数据经纪人：收集、聚合、转售数据</span></div>
+    <div class="term"><b>Inference problem</b><span>推断问题：从无害数据推出敏感属性</span></div>
+    <div class="term"><b>Surveillance capitalism</b><span>监控资本主义（Shoshana Zuboff）</span></div>
+    <div class="term"><b>Stakeholder impact analysis</b><span>利益相关者影响分析</span></div>
+    <div class="term"><b>Unfair profiling</b><span>不公平画像</span></div>
+    <div class="term"><b>Neurodivergent</b><span>神经多样性（易被参与度算法误读）</span></div>
+    <div class="term"><b>Normalisation of surveillance</b><span>监控常态化</span></div>
+    <div class="term"><b>Extra-territorial</b><span>域外效力（有法律效力但难执行）</span></div>
+  </div>
+
+  <div class="box good">
+    <div class="t">✔ 考前最后一遍：三句话记住全课</div>
+    <p><strong>1.</strong> 合规只是地板——法律设最低标准，伦理要求更高标准。<br>
+    <strong>2.</strong> 危险不在"被看见"，而在"被预测、被影响"——预测会走向先发制人，进而拿走自由与机会。<br>
+    <strong>3.</strong> 出路不是全盘拒绝技术，而是<strong>在强有力的治理与问责机制下寻求平衡</strong>：透明、最小化、限时留存、人工监督、独立审计、可申诉。</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<button class="themebtn" onclick="toggleTheme()">🌓 主题</button>
+<button class="topbtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 顶部</button>
+
+<script>
+// progress bar
+const bar=document.getElementById('bar');
+// scroll spy
+const links=[...document.querySelectorAll('aside a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  bar.style.width=(p*100)+'%';
+  let idx=0;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<=140) idx=i; });
+  links.forEach((a,i)=>a.classList.toggle('on',i===idx));
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+// theme
+function toggleTheme(){
+  const h=document.documentElement;
+  const next=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',next);
+  try{localStorage.setItem('theme',next);}catch(e){}
+}
+try{
+  const t=localStorage.getItem('theme');
+  if(t) document.documentElement.setAttribute('data-theme',t);
+  else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    document.documentElement.setAttribute('data-theme','dark');
+}catch(e){}
+</script>
+</body>
+</html>

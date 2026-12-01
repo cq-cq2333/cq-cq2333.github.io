@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 问责制 · 课堂复习页</title>
+<style>
+  :root{
+    --ink:#16233a; --sub:#5b6b82; --line:#dfe6ef; --card:#ffffff;
+    --navy:#1e3a5f; --blue:#2f6fb3; --amber:#e07a3f; --red:#c0392b;
+    --green:#2e8b6f; --bg:#f5f8fc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 18px 70px;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(135deg,#1e3a5f 0%,#2f6fb3 100%);
+    color:#fff; border-radius:0 0 26px 26px; padding:38px 22px 34px; margin-bottom:26px;
+  }
+  .hero .tag{
+    display:inline-block; font-size:12px; letter-spacing:2px; padding:4px 12px;
+    border:1px solid rgba(255,255,255,.5); border-radius:20px; margin-bottom:14px;
+  }
+  .hero h1{margin:0 0 10px; font-size:27px; line-height:1.35; font-weight:800;}
+  .hero p{margin:0; font-size:14.5px; color:rgba(255,255,255,.85);}
+  .hero .meta{margin-top:16px; font-size:12.5px; color:rgba(255,255,255,.7);}
+
+  /* ---------- Nav ---------- */
+  .nav{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:26px;}
+  .nav b{font-size:13px; color:var(--sub); display:block; margin-bottom:8px; letter-spacing:1px;}
+  .nav a{
+    display:inline-block; font-size:13px; color:var(--navy); text-decoration:none;
+    background:#eef4fb; border-radius:18px; padding:5px 12px; margin:4px 6px 4px 0;
+  }
+  .nav a:hover{background:var(--navy); color:#fff;}
+
+  /* ---------- Section ---------- */
+  section{margin-bottom:34px;}
+  h2{
+    font-size:20px; margin:0 0 4px; padding-left:12px; border-left:5px solid var(--amber);
+    line-height:1.4;
+  }
+  .lead{font-size:13.5px; color:var(--sub); margin:0 0 16px; padding-left:17px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:20px; margin-bottom:14px; box-shadow:0 2px 10px rgba(30,58,95,.05);
+  }
+  .card h3{font-size:16px; margin:0 0 10px; color:var(--navy);}
+
+  /* ---------- Grid ---------- */
+  .g2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .g3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+  @media(max-width:720px){ .g2,.g3{grid-template-columns:1fr;} }
+
+  /* ---------- Concept cards ---------- */
+  .concept{border-top:4px solid var(--blue);}
+  .concept.r{border-top-color:var(--amber);}
+  .concept.l{border-top-color:var(--red);}
+  .concept .en{font-size:12px; color:var(--sub); letter-spacing:.5px;}
+  .concept .cn{font-size:17px; font-weight:800; margin:2px 0 8px; color:var(--navy);}
+  .concept p{margin:0; font-size:14px;}
+  .concept .eg{margin-top:10px; font-size:12.5px; color:var(--sub); background:#f7f9fc; border-radius:8px; padding:8px 10px;}
+
+  /* ---------- List ---------- */
+  ul.tick{list-style:none; padding:0; margin:10px 0 0;}
+  ul.tick li{position:relative; padding-left:24px; margin-bottom:9px; font-size:14px;}
+  ul.tick li::before{
+    content:""; position:absolute; left:6px; top:9px; width:7px; height:7px;
+    background:var(--amber); border-radius:50%;
+  }
+  ul.num{counter-reset:n; list-style:none; padding:0; margin:10px 0 0;}
+  ul.num li{position:relative; padding-left:32px; margin-bottom:10px; font-size:14px;}
+  ul.num li::before{
+    counter-increment:n; content:counter(n);
+    position:absolute; left:0; top:2px; width:22px; height:22px; line-height:22px;
+    text-align:center; background:var(--navy); color:#fff; border-radius:50%; font-size:12px; font-weight:700;
+  }
+
+  /* ---------- Table ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px;}
+  th,td{border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top;}
+  th{background:#eef4fb; color:var(--navy); font-weight:700;}
+  td.en{color:var(--sub); font-size:12.5px;}
+
+  /* ---------- Flow chain ---------- */
+  .flow{display:flex; align-items:stretch; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .node{
+    flex:1 1 120px; background:#f7f9fc; border:1px solid var(--line);
+    border-radius:10px; padding:10px 8px; text-align:center; font-size:13px; min-width:110px;
+  }
+  .node b{display:block; font-size:12px; color:var(--sub); margin-bottom:3px;}
+  .arrow{
+    flex:0 0 26px; display:flex; align-items:center; justify-content:center;
+    color:var(--blue); font-size:18px; font-weight:700;
+  }
+  .flow.bad .node{background:#fdf1ef; border-color:#f3c9c2;}
+  .flow.bad .arrow{color:var(--red);}
+  .flow.good .node{background:#eff8f4; border-color:#c2e3d6;}
+  .flow.good .arrow{color:var(--green);}
+  .verdict{
+    margin-top:10px; font-size:13px; padding:8px 12px; border-radius:8px; font-weight:600;
+  }
+  .verdict.bad{background:#fdf1ef; color:var(--red);}
+  .verdict.good{background:#eff8f4; color:var(--green);}
+
+  /* ---------- Callout ---------- */
+  .callout{
+    background:#fff8f0; border:1px solid #f3d9bf; border-left:5px solid var(--amber);
+    border-radius:10px; padding:14px 16px; font-size:14px; margin-top:14px;
+  }
+  .callout b{color:var(--amber);}
+  .quote{
+    background:#eef4fb; border-left:5px solid var(--navy); border-radius:10px;
+    padding:14px 16px; font-size:14.5px; margin-top:14px; font-style:normal;
+  }
+  .quote span{display:block; margin-top:6px; font-size:12.5px; color:var(--sub);}
+
+  /* ---------- Risk bars ---------- */
+  .riskbar{
+    display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:10px;
+    margin-bottom:9px; border:1px solid var(--line); font-size:13.5px;
+  }
+  .riskbar .lv{flex:0 0 96px; font-weight:800; font-size:13px;}
+  .riskbar .txt{flex:1;}
+  .r0{background:#fdecea; border-color:#f3c9c2;} .r0 .lv{color:var(--red);}
+  .r1{background:#fdf3ea; border-color:#f0d6bb;} .r1 .lv{color:#c96a2a;}
+  .r2{background:#fdf9e8; border-color:#ece0b4;} .r2 .lv{color:#a5822a;}
+  .r3{background:#eff8f4; border-color:#c2e3d6;} .r3 .lv{color:var(--green);}
+
+  /* ---------- Case ---------- */
+  .case{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px;}
+  .case .hd{font-size:15px; font-weight:800; color:var(--navy); margin-bottom:8px;}
+  .case .q{font-size:13px; color:var(--sub); margin-bottom:8px;}
+  .case .a{font-size:13.5px; background:#f7f9fc; border-radius:8px; padding:10px;}
+
+  /* ---------- Quiz ---------- */
+  details{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0; margin-bottom:10px; overflow:hidden;}
+  summary{
+    cursor:pointer; padding:13px 16px; font-size:14px; font-weight:600; list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸ "; color:var(--amber); font-weight:800;}
+  details[open] summary::before{content:"▾ ";}
+  details .ans{padding:0 16px 14px; font-size:13.5px; color:#33445c; border-top:1px dashed var(--line); padding-top:12px;}
+
+  /* ---------- Glossary ---------- */
+  .gl{display:grid; grid-template-columns:repeat(2,1fr); gap:10px;}
+  @media(max-width:720px){.gl{grid-template-columns:1fr;}}
+  .gl div{background:#f7f9fc; border-radius:9px; padding:9px 12px; font-size:13px;}
+  .gl b{color:var(--navy);}
+
+  figure{margin:14px 0 0;}
+  figure svg{width:100%; height:auto; display:block;}
+  figcaption{font-size:12px; color:var(--sub); text-align:center; margin-top:6px;}
+  footer{text-align:center; font-size:12px; color:var(--sub); padding-top:20px; border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap" style="padding:0;">
+    <span class="tag">AI ETHICS · LECTURE REVIEW</span>
+    <h1>人类监督能否保障 AI 问责</h1>
+    <p>一份把「问责」拆成关系、分级、流程与案例的结构化复习页</p>
+    <div class="meta">来源：课堂录音与课堂总结 · 关键词：Accountability / Responsibility / Liability · EU AI Act</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="nav">
+    <b>快速跳转</b>
+    <a href="#s1">① 什么是问责</a>
+    <a href="#s2">② 三个易混词</a>
+    <a href="#s3">③ 问责是连接栓</a>
+    <a href="#s4">④ 风险分级</a>
+    <a href="#s5">⑤ 落地五问</a>
+    <a href="#s6">⑥ 人机回环</a>
+    <a href="#s7">⑦ 三个案例</a>
+    <a href="#s8">⑧ 前沿难题</a>
+    <a href="#s9">⑨ 自测</a>
+    <a href="#s10">⑩ 中英对照</a>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section id="s1">
+    <h2>① 什么是问责：它是一段「关系」，不是一句口号</h2>
+    <p class="lead">核心提问：如果 AI 系统造成伤害，谁来答责？</p>
+
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 860 300" role="img" aria-label="问责关系图">
+          <defs>
+            <marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#2f6fb3"/>
+            </marker>
+            <marker id="ar2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#e07a3f"/>
+            </marker>
+          </defs>
+
+          <!-- Actor -->
+          <rect x="30" y="40" width="215" height="92" rx="12" fill="#eef4fb" stroke="#2f6fb3" stroke-width="1.5"/>
+          <text x="137" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#1e3a5f">ACTOR 行为者</text>
+          <text x="137" y="94" text-anchor="middle" font-size="12.5" fill="#5b6b82">开发者 / 企业 / 管理者 / 用户</text>
+          <text x="137" y="115" text-anchor="middle" font-size="12.5" fill="#5b6b82">做出影响他人的事</text>
+
+          <!-- Forum -->
+          <rect x="615" y="40" width="215" height="92" rx="12" fill="#fdf3ea" stroke="#e07a3f" stroke-width="1.5"/>
+          <text x="722" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#c96a2a">FORUM 受影响的他方</text>
+          <text x="722" y="94" text-anchor="middle" font-size="12.5" fill="#5b6b82">客户 / 员工 / 监管 / 社会</text>
+          <text x="722" y="115" text-anchor="middle" font-size="12.5" fill="#5b6b82">承受或可能承受后果</text>
+
+          <!-- arrows -->
+          <line x1="250" y1="72" x2="608" y2="72" stroke="#2f6fb3" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="429" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6fb3">义务：解释 + 证明 explain &amp; justify</text>
+
+          <line x1="608" y1="108" x2="250" y2="108" stroke="#e07a3f" stroke-width="2" marker-end="url(#ar2)"/>
+          <text x="429" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#c96a2a">权利：质询 + 评判 question &amp; judge</text>
+
+          <!-- consequences -->
+          <rect x="250" y="175" width="360" height="70" rx="12" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="430" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b">判定问责不足 → 承担后果</text>
+          <text x="430" y="223" text-anchor="middle" font-size="12.5" fill="#5b6b82">法律处罚 / 罚款 / 声誉受损 / 信任流失 / 关系终止</text>
+
+          <line x1="430" y1="132" x2="430" y2="172" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="430" y="166" text-anchor="middle" font-size="11.5" fill="#c0392b">不成立时</text>
+
+          <text x="430" y="278" text-anchor="middle" font-size="12.5" fill="#5b6b82">没有这段关系，就没有问责；AI 是系统，本身无法「答责」</text>
+        </svg>
+        <figcaption>图 1｜问责 = 行为者与受影响他方之间的双向义务关系</figcaption>
+      </figure>
+
+      <ul class="tick" style="margin-top:16px;">
+        <li><b>定义</b>：组织与个人确保 AI 系统符合特定价值（公平、透明、可信）的<b>义务</b>。</li>
+        <li><b>常识化理解</b>：AI 造成伤害时，谁来解释、谁来负责、谁来赔偿。</li>
+        <li><b>关键提醒</b>：把 AI 看作<b>社会—技术系统</b>（socio-technical），机器要素与人要素共同作用，责任永远落在人的一侧。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section id="s2">
+    <h2>② 三个常被混用的词：Accountability / Responsibility / Liability</h2>
+    <p class="lead">媒体常混用，但治理机制要靠它们的差别来落地</p>
+
+    <div class="g3">
+      <div class="card concept">
+        <div class="en">Accountability</div>
+        <div class="cn">问责</div>
+        <p>一种<b>义务</b>：解释并证明决策为何这样做出。</p>
+        <div class="eg">例：首席风险官要向监管解释贷款模型的判定逻辑。</div>
+      </div>
+      <div class="card concept r">
+        <div class="en">Responsibility</div>
+        <div class="cn">责任</div>
+        <p>一种<b>职责</b>：以符合伦理的方式去行动、去做事。</p>
+        <div class="eg">例：训练模型时须无偏、合规地处理数据。</div>
+      </div>
+      <div class="card concept l">
+        <div class="en">Liability</div>
+        <div class="cn">法律责任 / 后果</div>
+        <p>违规后要承担的<b>法律后果</b>：罚款、赔偿、处罚。</p>
+        <div class="eg">例：银行因歧视性审批被判赔付损失。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 860 190" role="img" aria-label="伦理与法律关系">
+          <ellipse cx="330" cy="95" rx="290" ry="76" fill="#eef4fb" stroke="#2f6fb3" stroke-width="1.5"/>
+          <text x="90" y="42" font-size="14" font-weight="700" fill="#1e3a5f">伦理责任（社会期望）</text>
+          <text x="90" y="62" font-size="12.5" fill="#5b6b82">失信 → 声誉受损、信任下降、交易成本上升</text>
+
+          <ellipse cx="470" cy="95" rx="180" ry="50" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="360" y="92" font-size="14" font-weight="700" fill="#c0392b">法律责任</text>
+          <text x="360" y="112" font-size="12.5" fill="#5b6b82">违法 → 罚款、赔偿、强制处罚</text>
+
+          <text x="470" y="176" text-anchor="middle" font-size="12.5" fill="#5b6b82">法律是伦理的子集，但带有更强的强制力；两者后果叠加</text>
+        </svg>
+        <figcaption>图 2｜法律 ⊂ 伦理：违法不止要赔钱，还要承受信任崩塌</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section id="s3">
+    <h2>③ 为什么问责是「连接栓」</h2>
+    <p class="lead">公平、透明、可信都靠它串起来</p>
+
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 860 250" role="img" aria-label="问责连接四大原则">
+          <circle cx="430" cy="125" r="62" fill="#1e3a5f"/>
+          <text x="430" y="118" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">问责</text>
+          <text x="430" y="140" text-anchor="middle" font-size="11.5" fill="#cfe0f3">Accountability</text>
+
+          <g font-size="13.5" font-weight="700" fill="#1e3a5f">
+            <rect x="60" y="40" width="150" height="52" rx="10" fill="#eef4fb" stroke="#2f6fb3" stroke-width="1.5"/>
+            <text x="135" y="72" text-anchor="middle">公平 Fairness</text>
+
+            <rect x="650" y="40" width="150" height="52" rx="10" fill="#eef4fb" stroke="#2f6fb3" stroke-width="1.5"/>
+            <text x="725" y="72" text-anchor="middle">透明 Transparency</text>
+
+            <rect x="60" y="158" width="150" height="52" rx="10" fill="#fdf3ea" stroke="#e07a3f" stroke-width="1.5"/>
+            <text x="135" y="190" text-anchor="middle">隐私 Privacy</text>
+
+            <rect x="650" y="158" width="150" height="52" rx="10" fill="#eef8f4" stroke="#2e8b6f" stroke-width="1.5"/>
+            <text x="725" y="190" text-anchor="middle">人的自主性</text>
+          </g>
+
+          <g stroke="#2f6fb3" stroke-width="1.6" stroke-dasharray="6 4" fill="none">
+            <path d="M212 66 L370 105"/>
+            <path d="M648 66 L490 105"/>
+            <path d="M212 184 L370 148"/>
+            <path d="M648 184 L490 148"/>
+          </g>
+
+          <text x="430" y="225" text-anchor="middle" font-size="12.5" fill="#5b6b82">解释不了 → 说不清是否公平；不透明 → 他方无法判断要不要接受你的解释</text>
+        </svg>
+        <figcaption>图 3｜问责是 AI 治理四大原则的连接栓（linchpin）</figcaption>
+      </figure>
+
+      <div class="quote">
+        「AI 可以做预测，但人始终对决策与结果负责。」
+        <span>—— 这是现代 AI 治理、监管与负责任创新的基石</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section id="s4">
+    <h2>④ 风险分级：欧盟 AI 法案的四档金字塔</h2>
+    <p class="lead">用「相称监管」替代一刀切：不用大锤敲花生</p>
+
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 860 330" role="img" aria-label="欧盟AI法案风险分级金字塔">
+          <polygon points="430,30 660,110 200,110" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="430" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">不可接受风险</text>
+          <text x="430" y="98" text-anchor="middle" font-size="12" fill="#8c3226">禁止：社会评分、职场情绪识别、无差别生物特征抓取</text>
+
+          <polygon points="205,118 655,118 720,190 140,190" fill="#fdf3ea" stroke="#c96a2a" stroke-width="1.5"/>
+          <text x="430" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#c96a2a">高风险</text>
+          <text x="430" y="174" text-anchor="middle" font-size="12" fill="#8a5522">招聘、执法、信贷：风险管理 + 一致性评估 + 注册 + CE 标识 + 人类监督</text>
+
+          <polygon points="145,198 715,198 770,262 90,262" fill="#fdf9e8" stroke="#a5822a" stroke-width="1.5"/>
+          <text x="430" y="228" text-anchor="middle" font-size="15" font-weight="800" fill="#a5822a">有限风险</text>
+          <text x="430" y="250" text-anchor="middle" font-size="12" fill="#7c6425">内容生成、聊天机器人：以透明告知义务为主</text>
+
+          <polygon points="95,270 765,270 800,320 60,320" fill="#eff8f4" stroke="#2e8b6f" stroke-width="1.5"/>
+          <text x="430" y="298" text-anchor="middle" font-size="15" font-weight="800" fill="#2e8b6f">最小风险</text>
+          <text x="430" y="316" text-anchor="middle" font-size="12" fill="#256b55">垃圾邮件过滤等：基本不额外监管</text>
+        </svg>
+        <figcaption>图 4｜风险越高，义务越重 —— 处罚也按层级递增</figcaption>
+      </figure>
+    </div>
+
+    <div class="card">
+      <h3>处罚阶梯（按全球年营业额，不是利润）</h3>
+      <div class="riskbar r0"><span class="lv">7% / 3500万€</span><span class="txt">违反禁止性条款（最高档）</span></div>
+      <div class="riskbar r1"><span class="lv">3% / 1500万€</span><span class="txt">其他违规义务（较轻档）</span></div>
+      <div class="riskbar r2"><span class="lv">1% / 750万€</span><span class="txt">向监管提供误导性信息</span></div>
+      <div class="riskbar r3"><span class="lv">SME 减免</span><span class="txt">中小企业适用更低上限，保证制度可执行</span></div>
+      <ul class="tick">
+        <li>执行机制：欧盟 AI 办公室 + 各成员国市场监管机构（分散式执法）。</li>
+        <li>AI 办公室对通用大模型（GPAI）有<b>专属管辖权</b>：可调取文档、开展评估、主动合规检查。</li>
+        <li>成员国须<b>逐年提交执法年度报告</b>；分阶段实施（2024–2027）。</li>
+      </ul>
+      <div class="callout">
+        <b>域外效力（重点）：</b>即便公司在欧盟之外，只要系统能被欧盟居民访问、或客户在欧盟，就落入管辖。跨国企业必须逐法域做风险分类与差距分析。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>自主性光谱：给多少自动化，取决于风险与利害</h3>
+      <figure>
+        <svg viewBox="0 0 860 150" role="img" aria-label="自主性光谱">
+          <defs><linearGradient id="gd" x1="0" x2="1">
+            <stop offset="0" stop-color="#2e8b6f"/><stop offset="0.5" stop-color="#e0b23f"/><stop offset="1" stop-color="#c0392b"/>
+          </linearGradient></defs>
+          <rect x="60" y="52" width="740" height="22" rx="11" fill="url(#gd)"/>
+          <circle cx="120" cy="63" r="12" fill="#fff" stroke="#2e8b6f" stroke-width="3"/>
+          <circle cx="430" cy="63" r="12" fill="#fff" stroke="#e0b23f" stroke-width="3"/>
+          <circle cx="740" cy="63" r="12" fill="#fff" stroke="#c0392b" stroke-width="3"/>
+          <text x="120" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e8b6f">可全自动</text>
+          <text x="120" y="118" text-anchor="middle" font-size="11.5" fill="#5b6b82">低风险·低利害</text>
+          <text x="430" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a5822a">按风险与利害定夺</text>
+          <text x="430" y="118" text-anchor="middle" font-size="11.5" fill="#5b6b82">如电动车能耗优化</text>
+          <text x="740" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c0392b">人必须保留决策权</text>
+          <text x="740" y="118" text-anchor="middle" font-size="11.5" fill="#5b6b82">生命攸关·自动驾驶困境</text>
+        </svg>
+        <figcaption>图 5｜「能自动」不等于「该自动」</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section id="s5">
+    <h2>⑤ 落地五问：管理者的问责自查清单</h2>
+    <p class="lead">把抽象原则变成可执行动作</p>
+
+    <div class="card">
+      <ul class="num">
+        <li><b>Who 谁负责</b>：所有权要清晰指派，谁在何时、何地、对什么负责。</li>
+        <li><b>Who affected 谁受影响</b>：识别全部利益相关方，谁可能受益、谁可能受损。</li>
+        <li><b>How monitored 如何监测</b>：持续监控性能与风险，AI 上线后会因使用而演化，不是一检了之。</li>
+        <li><b>Can it be explained 能否解释</b>：必须存在论证机制，否则无从解释决策。</li>
+        <li><b>Appeal 有无申诉</b>：设立复议与人审渠道——没有系统能 100% 正确。</li>
+      </ul>
+      <div class="callout">
+        <b>可解释性 vs 准确率的取舍：</b>低风险场景可接受 95% 准确但难解释的黑盒；高影响场景宁可选 90% 准确但能讲清依据的模型。披露到「足以解释与证明」即可，模型细节可因商业秘密与知识产权保留。
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>问责常常是集体的 —— 当心「问责缺口」</h3>
+      <figure>
+        <svg viewBox="0 0 860 210" role="img" aria-label="问责缺口">
+          <g font-size="12.5" text-anchor="middle" fill="#1e3a5f">
+            <rect x="40" y="40" width="120" height="46" rx="9" fill="#eef4fb" stroke="#2f6fb3"/>
+            <text x="100" y="68" font-weight="700">开发者</text><text x="100" y="82">选数据·建模型</text>
+
+            <rect x="200" y="40" width="120" height="46" rx="9" fill="#eef4fb" stroke="#2f6fb3"/>
+            <text x="260" y="68" font-weight="700">数据科学家</text><text x="260" y="82">决定如何调系统</text>
+
+            <rect x="360" y="40" width="120" height="46" rx="9" fill="#eef4fb" stroke="#2f6fb3"/>
+            <text x="420" y="68" font-weight="700">经理</text><text x="420" y="82">批准上线</text>
+
+            <rect x="520" y="40" width="120" height="46" rx="9" fill="#eef4fb" stroke="#2f6fb3"/>
+            <text x="580" y="68" font-weight="700">组织</text><text x="580" y="82">缺少监控机制</text>
+
+            <rect x="680" y="40" width="120" height="46" rx="9" fill="#eef4fb" stroke="#2f6fb3"/>
+            <text x="740" y="68" font-weight="700">用户</text><text x="740" y="82">越界使用</text>
+          </g>
+
+          <g stroke="#5b6b82" stroke-width="1.4" fill="none" stroke-dasharray="5 4">
+            <path d="M100 90 L410 130"/><path d="M260 90 L410 130"/><path d="M420 90 L420 130"/>
+            <path d="M580 90 L430 130"/><path d="M740 90 L450 130"/>
+          </g>
+
+          <rect x="330" y="132" width="200" height="52" rx="10" fill="#fdecea" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="430" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">问责缺口</text>
+          <text x="430" y="176" text-anchor="middle" font-size="11.5" fill="#8c3226">人人有责 = 无人负责</text>
+
+          <text x="430" y="205" text-anchor="middle" font-size="12" fill="#5b6b82">分配原则：按贡献比例 · 伤害可否预见 · 是否有过错 · 治理控制是否到位</text>
+        </svg>
+        <figcaption>图 6｜多方参与 → 责任被稀释，治理框架必须把责任钉回组织</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section id="s6">
+    <h2>⑥ 核心拷问：人类监督（human-in-the-loop）真的够吗？</h2>
+    <p class="lead">本课标题之问 —— 答案是：形式上的监督远远不够</p>
+
+    <div class="card">
+      <h3>纸上流程 vs 实际发生</h3>
+      <div class="flow bad">
+        <div class="node"><b>步骤 1</b>AI 产出推荐</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>步骤 2</b>经理审批</div>
+        <div class="arrow">→</div>
+        <div class="node"><b>结果</b>一路点「同意」</div>
+      </div>
+      <div class="verdict bad">✗ 橡皮图章：每天几十条推荐，默认机器是对的，审批沦为点击</div>
+
+      <div class="flow good" style="margin-top:18px;">
+        <div class="node"><b>条件 1</b>理解决策依据</div>
+        <div class="arrow">+</div>
+        <div class="node"><b>条件 2</b>有能力干预</div>
+        <div class="arrow">=</div>
+        <div class="node"><b>结果</b>有效的人类监督</div>
+      </div>
+      <div class="verdict good">✓ 监督要落在「理解 + 干预能力」，而不是流程上签个字</div>
+
+      <div class="quote">
+        「管理者甚至不知道 AI 为什么做出这个决定 —— 人在环里，也不代表有效。」
+        <span>—— 有效监督的两个必要条件：看得懂、改得动</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 ============ -->
+  <section id="s7">
+    <h2>⑦ 三个案例：责任到底落在谁头上</h2>
+    <p class="lead">分析路径：识别相关方 → 找失效根源 → 回溯责任</p>
+
+    <div class="g3">
+      <div class="case">
+        <div class="hd">🅐 AI 招聘系统（亚马逊）</div>
+        <div class="q">系统对特定人群产生歧视，谁负责？</div>
+        <div class="a"><b>雇主承担主要责任</b>：谁选用工具、谁批准上线、是否做过偏差审计与人工复核。组织<b>不能把问责外包给供应商</b>。</div>
+      </div>
+      <div class="case">
+        <div class="hd">🅑 医疗 AI 诊断</div>
+        <div class="q">AI 推荐了不当治疗方案，谁负责？</div>
+        <div class="a"><b>医生对最终决策负责</b>，AI 只做辅助；技术供应商与医院分担上游责任。不能单归咎于 AI、厂商或医生任一方。</div>
+      </div>
+      <div class="case">
+        <div class="hd">🅒 自动驾驶事故</div>
+        <div class="q">车符合全部设计规范仍出事，问责在哪？</div>
+        <div class="a">区分<b>问责（解释与论证）</b>与<b>赔偿（法律后果）</b>： manufacturer、软件开发者、监管者各就其位；公开合理的解释能提升公众信任。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>通用分析框架</h3>
+      <ul class="tick">
+        <li>识别利益相关方：谁可能受益、谁可能受损。</li>
+        <li>找失效根源：历史训练数据偏差、缺乏监督、未做偏差审计、治理控制未落实。</li>
+        <li>回溯责任链：问题出在开发—部署—运营的哪一环，需要公司治理体系逐步追踪。</li>
+        <li>记住结论：偏差暴露的往往不只是系统问题，更是<b>治理失败</b>——好的治理本可在上线前的检查中提前发现。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8 ============ -->
+  <section id="s8">
+    <h2>⑧ 前沿难题：还没答案的两道题</h2>
+    <div class="g2">
+      <div class="card">
+        <h3>生成式 AI 的幻觉</h3>
+        <p style="font-size:14px; margin:0;">大模型输出虚假信息，使用者据此决策造成了损失，谁担责？目前倾向：<b>提供者需设安全机制与免责提示，使用者仍需核验</b>，不能把责任推给模型。</p>
+      </div>
+      <div class="card">
+        <h3>Agentic AI（智能体）</h3>
+        <p style="font-size:14px; margin:0;">AI 能替你下单、付款、甚至误删数据。当决策与行动被大量委托出去，<b>现有问责框架是否还成立</b>？这是未来两三年的治理挑战。</p>
+      </div>
+    </div>
+    <div class="callout">
+      <b>课程立场：</b>当前 AI 无法理解后果、无法作出判断、也无法承担后果，因此无法自我问责。只有当未来出现能理解后果、作出判断、提供论证并承担后果的超级智能时，「AI 自己负责」才可能被讨论 —— <b>现在，责任仍在人。</b>
+    </div>
+  </section>
+
+  <!-- ============ 9 ============ -->
+  <section id="s9">
+    <h2>⑨ 自测：合上笔记能答出来吗</h2>
+    <details>
+      <summary>Q1　问责与责任（responsibility）的区别是什么？</summary>
+      <div class="ans">问责是「解释并证明决策」的义务；责任是「以符合伦理的方式行动」的职责。前者面向交代，后者面向行为，liability 才是违法后的法律后果。</div>
+    </details>
+    <details>
+      <summary>Q2　为什么说不透明就无法履行问责？</summary>
+      <div class="ans">问责要求解释与论证。若决策过程无法被追溯、无法被解释，受影响方就无法判断是否接受你的解释，问责义务无法履行。</div>
+    </details>
+    <details>
+      <summary>Q3　欧盟 AI 法案禁止哪些做法？（举两例）</summary>
+      <div class="ans">社会评分（把人整体降格为一个分数）、工作场所情绪识别、无差别抓取生物特征数据，以及对人进行心理操控、利用弱势群体（如儿童）脆弱性的做法。</div>
+    </details>
+    <details>
+      <summary>Q4　欧盟最高处罚上限是多少？按什么计算？</summary>
+      <div class="ans">禁止性条款：最高 3500 万欧元或全球年营业额的 7%（取高者）。关键在<b>按营业额而非利润</b>计算，亏损也要赔。</div>
+    </details>
+    <details>
+      <summary>Q5　「人在环中」为什么可能失效？</summary>
+      <div class="ans">形式上 AI 建议、人批准，但面对每日大量推荐，人会默认机器正确而全部点「同意」，且往往不理解决策依据、也无实质干预能力。有效监督需<b>理解 + 干预能力</b>。</div>
+    </details>
+    <details>
+      <summary>Q6　95% 准确但不可解释 vs 90% 准确但可解释，怎么选？</summary>
+      <div class="ans">看风险：低风险、高频琐事选前者；高影响场景（招聘、信贷、医疗）选后者，因为出错代价高，需要能判断「该不该信这个决策」。</div>
+    </details>
+    <details>
+      <summary>Q7　什么是「问责缺口」？</summary>
+      <div class="ans">多方各承担一小部分责任时，问责被稀释，出现「人人有责、无人负责」。治理框架必须把责任明确钉回到组织层面，并按贡献、可预见性、过错与治理到位程度分配。</div>
+    </details>
+  </section>
+
+  <!-- ============ 10 ============ -->
+  <section id="s10">
+    <h2>⑩ 中英术语速查</h2>
+    <div class="card">
+      <div class="gl">
+        <div><b>Accountability</b> — 问责：解释与证明的义务</div>
+        <div><b>Responsibility</b> — 责任：伦理行动的职责</div>
+        <div><b>Liability</b> — 法律后果：罚款与赔偿</div>
+        <div><b>Actor / Forum</b> — 行为者 / 受影响的他方</div>
+        <div><b>Human-in-the-loop</b> — 人在环中（人类监督）</div>
+        <div><b>Explainability</b> — 可解释性</div>
+        <div><b>Traceability</b> — 可追溯性</div>
+        <div><b>Conformity assessment</b> — 一致性评估</div>
+        <div><b>Prohibited practices</b> — 禁止性做法</div>
+        <div><b>Social scoring</b> — 社会评分（被禁止）</div>
+        <div><b>General-purpose AI (GPAI)</b> — 通用人工智能模型</div>
+        <div><b>Accountability gap</b> — 问责缺口</div>
+        <div><b>Extraterritorial reach</b> — 域外效力</div>
+        <div><b>Black box model</b> — 黑盒模型</div>
+      </div>
+      <table style="margin-top:16px;">
+        <tr><th>缩写</th><th>含义</th></tr>
+        <tr><td class="en">FATP</td><td>Fairness 公平 · Accountability 问责 · Transparency 透明 · Privacy 隐私（加人类自主性）</td></tr>
+        <tr><td class="en">EU AI Act</td><td>全球首部综合性 AI 法律框架，按风险分级监管，2024–2027 分步实施</td></tr>
+        <tr><td class="en">US AI Bill of Rights</td><td>非约束性的自愿原则框架（2022），影响采购与公司治理，无强制力</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer>复习页基于课堂录音与课堂总结整理 · 建议配合课程幻灯片与案例原文一起复习</footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>负责任AI：能力趋势与伦理议题 · 复习页</title>
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#fff; --ink:#15233a; --ink2:#4c5d74; --ink3:#7b8899;
+  --line:#e4e0d7; --brand:#1f4e79; --brand2:#2f7f9e; --accent:#d45f3c;
+  --gold:#e0a23c; --good:#2e8b6b; --purple:#6b5b95;
+  --soft:#eef3f8; --soft2:#fdf0e8; --soft3:#eef7f2; --soft4:#f2eef8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+  line-height:1.75; font-size:15px;
+}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#152c4a 0%,#1f4e79 55%,#2f7f9e 100%);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 360px;gap:36px;align-items:center;padding-top:52px;padding-bottom:52px}
+.hero h1{margin:0 0 10px;font-size:34px;letter-spacing:.5px;line-height:1.35}
+.hero .sub{color:#c9dcec;font-size:15px;margin:0 0 22px}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap}
+.hero .meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:5px 12px;border-radius:20px;font-size:12.5px}
+.hero .thesis{margin-top:26px;padding:16px 18px;background:rgba(255,255,255,.10);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;font-size:16px;line-height:1.7}
+.hero .thesis b{color:#ffd88a}
+.hero svg{width:100%;height:auto;display:block}
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,35,58,.04)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;font-size:13px;padding:6px 12px;border-radius:18px;color:var(--ink2);white-space:nowrap}
+nav a:hover{background:var(--soft);text-decoration:none}
+nav a.on{background:var(--brand);color:#fff}
+
+/* ---------- Sections ---------- */
+section{padding:46px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.sec-num{flex:none;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;letter-spacing:.5px}
+.sec-num.alt{background:var(--accent)}
+.sec-num.g{background:var(--good)}
+.sec-num.p{background:var(--purple)}
+.sec-head h2{margin:2px 0 4px;font-size:25px;line-height:1.3}
+.sec-head p{margin:0;color:var(--ink3);font-size:13.5px}
+h3{font-size:18px;margin:30px 0 14px;padding-left:11px;border-left:4px solid var(--brand2)}
+h4{font-size:15.5px;margin:0 0 8px}
+p{margin:0 0 12px}
+
+/* ---------- Cards & layout ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(20,35,58,.035)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.figure{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:16px 0;box-shadow:0 2px 8px rgba(20,35,58,.035)}
+.figure svg{width:100%;height:auto;display:block}
+.figcap{font-size:12.5px;color:var(--ink3);margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.figcap b{color:var(--ink2)}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center}
+.kpi .n{font-size:30px;font-weight:800;color:var(--brand);line-height:1.2;letter-spacing:-.5px}
+.kpi .n.hot{color:var(--accent)}
+.kpi .n.good{color:var(--good)}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.kpi .s{font-size:11.5px;color:var(--ink3);margin-top:4px}
+.callout{background:var(--soft);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:14.5px}
+.callout.warn{background:var(--soft2);border-left-color:var(--accent)}
+.callout.ok{background:var(--soft3);border-left-color:var(--good)}
+.callout.think{background:var(--soft4);border-left-color:var(--purple)}
+.callout b{color:var(--brand)}
+.callout.warn b{color:var(--accent)}
+.callout.ok b{color:var(--good)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.tag{display:inline-block;background:var(--soft);color:var(--brand);border:1px solid #d7e3ee;border-radius:6px;padding:2px 9px;font-size:12.5px;margin:3px 5px 3px 0}
+.tag.hot{background:var(--soft2);color:var(--accent);border-color:#f3d5c7}
+.tag.good{background:var(--soft3);color:var(--good);border-color:#cde8dc}
+.tag.gold{background:#fdf6e6;color:#a9761a;border-color:#f0e0b8}
+.muted{color:var(--ink3);font-size:12.5px}
+.hl{background:linear-gradient(transparent 62%,#ffe4a3 62%);font-weight:600}
+
+/* ---------- Table ---------- */
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:10px;overflow:hidden;font-size:13.5px;margin:14px 0;border:1px solid var(--line)}
+th{background:#eaf0f6;color:var(--brand);text-align:left;padding:11px 13px;font-weight:700;border-bottom:2px solid #d5e0eb}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#fbfaf7}
+td strong{color:var(--ink)}
+
+/* ---------- Bars ---------- */
+.barrow{display:flex;align-items:center;gap:12px;margin:9px 0;font-size:13px}
+.barrow .lab{flex:none;width:112px;color:var(--ink2)}
+.barrow .track{flex:1;background:#edf1f5;border-radius:6px;height:20px;overflow:hidden}
+.barrow .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--brand2),var(--brand));display:flex;align-items:center;justify-content:flex-end;padding-right:7px;color:#fff;font-size:11px;font-weight:700}
+.barrow .fill.hot{background:linear-gradient(90deg,#e79a5c,var(--accent))}
+.barrow .fill.good{background:linear-gradient(90deg,#69b79c,var(--good))}
+.barrow .fill.grey{background:linear-gradient(90deg,#aab6c4,#7c8b9d)}
+
+/* ---------- Flow / steps ---------- */
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:14px 0}
+.flow .node{flex:1;min-width:130px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--brand2);border-radius:9px;padding:12px 13px;font-size:13px}
+.flow .node b{display:block;font-size:13.5px;margin-bottom:5px;color:var(--brand)}
+.flow .node.danger{border-top-color:var(--accent)}
+.flow .arrow{flex:none;display:flex;align-items:center;color:var(--accent);font-size:22px;font-weight:700}
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:12px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+
+/* ---------- Split compare ---------- */
+.vs{display:grid;grid-template-columns:1fr 54px 1fr;gap:0;align-items:stretch;margin:16px 0}
+.vs .side{padding:18px 20px;border:1px solid var(--line);background:var(--paper)}
+.vs .side:first-child{border-radius:12px 0 0 12px;border-right:none}
+.vs .side:last-child{border-radius:0 12px 12px 0;border-left:none}
+.vs .side.a{border-top:3px solid var(--brand2)}
+.vs .side.b{border-top:3px solid var(--accent)}
+.vs .side h4{font-size:16px}
+.vs .mid{display:flex;align-items:center;justify-content:center;background:var(--bg);font-weight:800;color:var(--ink3);font-size:13px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vs ul{margin-bottom:0;padding-left:18px;font-size:13.5px}
+
+/* ---------- Quiz ---------- */
+details.quiz{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+details.quiz summary{cursor:pointer;padding:13px 17px;font-weight:600;font-size:14.5px;background:#f1f5f9;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.quiz summary::-webkit-details-marker{display:none}
+details.quiz summary::before{content:"Q";flex:none;width:22px;height:22px;border-radius:6px;background:var(--brand);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+details.quiz[open] summary{background:var(--soft);border-bottom:1px solid var(--line)}
+details.quiz .ans{padding:14px 18px;font-size:14px;color:var(--ink2);border-left:3px solid var(--good);margin:14px 18px;background:var(--soft3);border-radius:0 8px 8px 0}
+
+/* ---------- Footer ---------- */
+footer{margin-top:50px;background:#15233a;color:#b8c8da;padding:30px 0;font-size:13px}
+footer b{color:#fff}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.totop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(21,35,58,.28);font-size:18px;z-index:30}
+.totop:hover{background:var(--accent);text-decoration:none}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero svg{max-width:360px}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}
+  .vs{grid-template-columns:1fr}
+  .vs .side:first-child,.vs .side:last-child{border-radius:12px;border:1px solid var(--line)}
+  .vs .mid{padding:8px}
+}
+@media(max-width:620px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.hero h1{font-size:26px}}
+@media print{
+  nav,.totop{display:none!important}
+  body{background:#fff;font-size:12px}
+  section{padding:20px 0;break-inside:avoid}
+  .card,.figure,table,details.quiz{box-shadow:none;break-inside:avoid}
+  .hero{background:#1f4e79!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>负责任AI：能力趋势与伦理议题</h1>
+      <p class="sub">课堂录音转写 · 结构化图文复习页</p>
+      <div class="meta">
+        <span>时长 2:27:22</span><span>商科硕士核心课</span><span>6 个热点 · 课上深讲 3 个</span><span>含闭卷考试提示</span>
+      </div>
+      <div class="thesis">
+        一句话主旨：<b>AI 的能力与资本正在以历史罕见的速度狂奔，但「怎么管住它、谁来分好处」几乎没跟上。</b>
+        技术越强，治理、分配与「人还剩下什么」的问题越要命。结局更多取决于<b>治理与所有权结构</b>，而不是技术本身。
+      </div>
+    </div>
+    <div>
+      <svg viewBox="0 0 360 230" aria-label="能力加速与治理滞后的抽象示意">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#ffd88a" stop-opacity=".05"/>
+            <stop offset="1" stop-color="#ffd88a" stop-opacity=".45"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#8fc0dd" stroke-width="1" opacity=".55">
+          <line x1="30" y1="30" x2="30" y2="205"/><line x1="30" y1="205" x2="340" y2="205"/>
+          <line x1="30" y1="150" x2="340" y2="150" stroke-dasharray="5 5"/>
+        </g>
+        <text x="34" y="145" fill="#cfe2f0" font-size="11">人类基线</text>
+        <path d="M30 198 C90 194 130 188 175 172 C225 152 255 118 285 78 C305 52 322 34 338 20 L338 205 L30 205 Z" fill="url(#hg)"/>
+        <path d="M30 198 C90 194 130 188 175 172 C225 152 255 118 285 78 C305 52 322 34 338 20" fill="none" stroke="#ffd88a" stroke-width="3" stroke-linecap="round"/>
+        <g fill="#fff">
+          <circle cx="175" cy="172" r="4"/><circle cx="285" cy="78" r="4"/><circle cx="338" cy="20" r="5"/>
+        </g>
+        <g stroke="#7fb4d8" stroke-width="1" opacity=".4" fill="none">
+          <circle cx="60" cy="60" r="6"/><circle cx="105" cy="42" r="5"/><circle cx="150" cy="65" r="7"/><circle cx="215" cy="38" r="5"/>
+          <line x1="60" y1="60" x2="105" y2="42"/><line x1="105" y1="42" x2="150" y2="65"/><line x1="150" y1="65" x2="215" y2="38"/><line x1="60" y1="60" x2="150" y2="65"/>
+        </g>
+        <text x="230" y="196" fill="#cfe2f0" font-size="11">时间 →</text>
+        <text x="250" y="16" fill="#ffd88a" font-size="12" font-weight="bold">未见顶</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap" id="nav">
+    <a href="#s0" class="on">速览</a>
+    <a href="#s1">① 能力趋势</a>
+    <a href="#s2">② 钱与权力</a>
+    <a href="#s3">③ 工作与未来</a>
+    <a href="#s4">④ 护理机器人</a>
+    <a href="#s5">⑤ 奇点与控制</a>
+    <a href="#s6">⑥ 考试事务</a>
+    <a href="#s7">⑦ 速记与勘误</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 0 速览 ============ -->
+<section id="s0">
+  <div class="sec-head"><div class="sec-num">00</div><div><h2>一页速览</h2><p>先把骨架记住，再往里填细节</p></div></div>
+
+  <div class="grid4">
+    <div class="kpi"><div class="n">90%+</div><div class="l">2025 年重要前沿模型出自<b>产业界</b></div><div class="s">学术界已非主角</div></div>
+    <div class="kpi"><div class="n hot">12→66%</div><div class="l">AI 智能体操作系统任务成功率</div><div class="s">一年内；仍每 3 次失败 1 次</div></div>
+    <div class="kpi"><div class="n good">55%</div><div class="l">生成式 AI 触达人口比例</div><div class="s">约三年，快过 PC 与互联网</div></div>
+    <div class="kpi"><div class="n hot">230→362</div><div class="l">有记录的 AI 事故数</div><div class="s">安全评测明显落后</div></div>
+  </div>
+
+  <div class="figure" style="margin-top:18px">
+    <svg viewBox="0 0 1060 190" aria-label="全课逻辑链：能力→集中→三大伦理议题→治理">
+      <defs><marker id="ar0" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#d45f3c"/></marker></defs>
+      <g font-size="13" text-anchor="middle">
+        <rect x="10" y="42" width="190" height="86" rx="12" fill="#eef3f8" stroke="#1f4e79" stroke-width="1.5"/>
+        <text x="105" y="72" font-weight="700" fill="#1f4e79">能力加速</text><text x="105" y="94" fill="#4c5d74" font-size="11.5">基准超越人类 / 锯齿状</text><text x="105" y="112" fill="#4c5d74" font-size="11.5">智能体跃升 / 普及极快</text>
+
+        <rect x="240" y="42" width="190" height="86" rx="12" fill="#fdf0e8" stroke="#d45f3c" stroke-width="1.5"/>
+        <text x="335" y="72" font-weight="700" fill="#d45f3c">资本集中</text><text x="335" y="94" fill="#4c5d74" font-size="11.5">七巨头 / 3500 亿美元</text><text x="335" y="112" fill="#4c5d74" font-size="11.5">三家占 capex 约 75%</text>
+
+        <rect x="470" y="14" width="230" height="52" rx="10" fill="#fff" stroke="#2f7f9e" stroke-width="1.5"/>
+        <text x="585" y="35" font-weight="700" fill="#2f7f9e">① 工作与未来</text><text x="585" y="53" font-size="11.5" fill="#4c5d74">效率 vs 公平 · UBI/UBS · 能动性</text>
+        <rect x="470" y="76" width="230" height="52" rx="10" fill="#fff" stroke="#2e8b6b" stroke-width="1.5"/>
+        <text x="585" y="97" font-weight="700" fill="#2e8b6b">② 护理机器人</text><text x="585" y="115" font-size="11.5" fill="#4c5d74">真实 vs 模拟 · 尊严 · 问责</text>
+        <rect x="470" y="138" width="230" height="52" rx="10" fill="#fff" stroke="#6b5b95" stroke-width="1.5"/>
+        <text x="585" y="159" font-weight="700" fill="#6b5b95">③ 奇点与控制</text><text x="585" y="177" font-size="11.5" fill="#4c5d74">对齐未解 · 存在性风险</text>
+
+        <rect x="740" y="42" width="190" height="86" rx="12" fill="#f2eef8" stroke="#6b5b95" stroke-width="1.5"/>
+        <text x="835" y="72" font-weight="700" fill="#6b5b95">负责任AI 治理</text><text x="835" y="94" fill="#4c5d74" font-size="11.5">四个维度互相牵制</text><text x="835" y="112" fill="#4c5d74" font-size="11.5">事故上升 · 规则未定</text>
+
+        <rect x="965" y="42" width="85" height="86" rx="12" fill="#15233a"/>
+        <text x="1007" y="78" fill="#fff" font-weight="700" font-size="12">结局</text><text x="1007" y="98" fill="#ffd88a" font-size="11">取决于</text><text x="1007" y="115" fill="#ffd88a" font-size="11">所有权</text>
+      </g>
+      <g stroke="#d45f3c" stroke-width="2" fill="none" marker-end="url(#ar0)">
+        <path d="M202 85 L234 85"/><path d="M432 85 L464 85"/><path d="M702 85 L734 85"/><path d="M932 85 L959 85"/>
+      </g>
+      <g stroke="#2f7f9e" stroke-width="1.5" fill="none" opacity=".7">
+        <path d="M432 85 C450 85 450 40 464 40"/><path d="M432 85 L464 102"/><path d="M432 85 C450 85 450 164 464 164"/>
+      </g>
+    </svg>
+    <div class="figcap"><b>全课逻辑链：</b>先把「能力有多快」和「钱在谁手上」讲透，再展开三个伦理议题，最后收束到一个判断——技术走向由治理与所有权决定。</div>
+  </div>
+
+  <div class="callout"><b>三个必须带走的追问：</b>① 能力跑得比治理快怎么办？② AI 创造的巨额收益归谁？③ 人在舒适里会不会丢掉能力、尊严与真实关系？</div>
+</section>
+
+<!-- ============ 1 能力趋势 ============ -->
+<section id="s1">
+  <div class="sec-head"><div class="sec-num">01</div><div><h2>能力趋势：加速、锯齿与治理滞后</h2><p>讲师开场用一串数据把「加速」讲具体，紧接着点出全课题眼</p></div></div>
+
+  <h3>1.1 能力曲线：没有见顶</h3>
+  <div class="figure">
+    <svg viewBox="0 0 800 210" aria-label="AI 能力仍在加速，越过人类基线">
+      <g stroke="#e4e0d7" stroke-width="1">
+        <line x1="55" y1="30" x2="55" y2="175"/><line x1="55" y1="175" x2="770" y2="175"/>
+        <line x1="55" y1="120" x2="770" y2="120" stroke-dasharray="6 5" stroke="#9fb0c2"/>
+      </g>
+      <text x="60" y="115" fill="#7b8899" font-size="11">人类基线（普通从业者）</text>
+      <path d="M55 168 C160 166 220 158 290 140 C370 118 430 96 500 68 C570 42 650 26 760 18 L760 175 L55 175 Z" fill="#eef3f8"/>
+      <path d="M55 168 C160 166 220 158 290 140 C370 118 430 96 500 68 C570 42 650 26 760 18" fill="none" stroke="#1f4e79" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#1f4e79">
+        <circle cx="290" cy="140" r="4.5"/><circle cx="500" cy="68" r="4.5"/><circle cx="760" cy="18" r="5.5" fill="#d45f3c"/>
+      </g>
+      <g font-size="11.5" fill="#4c5d74">
+        <text x="240" y="132">编程 60%→近 100%（人类 73%）</text>
+        <text x="430" y="58">博士级科学 / 奥赛数学</text>
+        <text x="640" y="14" fill="#d45f3c" font-weight="700">仍在加速</text>
+      </g>
+      <text x="55" y="196" fill="#7b8899" font-size="11">时间 →</text>
+      <text x="690" y="196" fill="#7b8899" font-size="11">Index Report：未见平台期</text>
+    </svg>
+    <div class="figcap"><b>关键判断：</b>进步速率本身是「史上未见」，而且仍在加速、触达更多人。2025 年 <b>90%+ 重要前沿模型由企业产出</b>，开发主导权已从学术界转到产业界。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>已经达到或超过人类基线的领域</h4>
+      <ul>
+        <li>博士级科学问答</li>
+        <li>多模态推理（文本 / 语音 / 图像组合）</li>
+        <li>竞赛数学、国际数学奥林匹克（IMO）金牌水平</li>
+        <li>软件工程 / 编程基准：一年内 60% → 接近 100%（人类 73%）</li>
+      </ul>
+      <span class="tag">产业主导</span><span class="tag">基准超越</span>
+    </div>
+    <div class="card" style="border-color:#f3d5c7;background:#fffaf7">
+      <h4>但能力是「锯齿状」的 ⚠️</h4>
+      <p>所有前沿模型都能拿 IMO 金牌，<span class="hl">却看不准指针式钟表：正确率仅约 51%（另一处 50.1%）</span>。</p>
+      <p class="muted">极聪明与极笨拙同时存在 → 不能把「某个基准超人」直接外推成「整体可靠」。</p>
+      <span class="tag hot">Jagged Capability</span><span class="tag hot">别以偏概全</span>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 800 150" aria-label="锯齿状能力示意">
+      <g stroke="#e4e0d7" stroke-width="1"><line x1="40" y1="80" x2="770" y2="80"/></g>
+      <path d="M40 108 L120 32 L200 118 L280 26 L360 112 L440 34 L520 120 L600 28 L680 110 L760 36" fill="none" stroke="#d45f3c" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#d45f3c"><circle cx="120" cy="32" r="4"/><circle cx="280" cy="26" r="4"/><circle cx="440" cy="34" r="4"/><circle cx="600" cy="28" r="4"/><circle cx="200" cy="118" r="4"/><circle cx="520" cy="120" r="4"/></g>
+      <g font-size="11.5" fill="#4c5d74">
+        <text x="88" y="20">IMO 金牌</text><text x="248" y="14">博士级科学</text>
+        <text x="170" y="138">读指针钟 51%</text><text x="490" y="140">复杂智能体任务仍失败 1/3</text>
+      </g>
+      <text x="40" y="16" fill="#7b8899" font-size="11">高</text><text x="40" y="140" fill="#7b8899" font-size="11">低</text>
+    </svg>
+    <div class="figcap"><b>读图：</b>同一代模型在不同任务上高低落差极大。这是后面「事故上升」「不能全权委托」的能力侧根源。</div>
+  </div>
+
+  <h3>1.2 AI 智能体：一年从 12% 到 66%</h3>
+  <div class="grid2">
+    <div class="card">
+      <div class="barrow"><div class="lab">一年前</div><div class="track"><div class="fill grey" style="width:12%">12%</div></div></div>
+      <div class="barrow"><div class="lab">现在</div><div class="track"><div class="fill" style="width:66%">66%</div></div></div>
+      <div class="barrow"><div class="lab">外推（讲师）</div><div class="track"><div class="fill hot" style="width:98%">≈98%?</div></div></div>
+      <p class="muted" style="margin-top:12px">操作系统类真实任务的成功率。照斜率外推，一两年后或可自动化大部分电脑操作——<b>但眼下仍是「每三次失败一次」</b>，难度更高的结构性基准更差。</p>
+    </div>
+    <div class="card" style="background:var(--soft2);border-color:#f3d5c7">
+      <h4>题眼：负责任 AI 没跟上</h4>
+      <ul>
+        <li>安全评测基准明显滞后于能力基准</li>
+        <li>有记录事故 <b>230 → 362</b> 起（未记录的只会更多）</li>
+        <li>研究发现：<span class="hl">提升一个负责任维度，常会压低另一个</span>——安全性↑ 可能让准确率↓；透明度↑ 可能伤到安全或隐私</li>
+      </ul>
+      <div class="callout warn" style="margin-bottom:0"><b>核心难题：</b>公平、问责、透明、隐私这几个维度目前像「跷跷板」，很难同时全优；但只有同时全优才撑得起负责任 AI。</div>
+    </div>
+  </div>
+
+  <h3>1.3 普及速度：比 PC 和互联网都快</h3>
+  <div class="figure">
+    <div class="barrow"><div class="lab">阿联酋</div><div class="track"><div class="fill good" style="width:64%">64%</div></div></div>
+    <div class="barrow"><div class="lab">新加坡</div><div class="track"><div class="fill good" style="width:61%">61%</div></div></div>
+    <div class="barrow"><div class="lab">全球平均</div><div class="track"><div class="fill" style="width:55%">55%</div></div></div>
+    <div class="barrow"><div class="lab">美国</div><div class="track"><div class="fill hot" style="width:28.3%">28.3%</div></div></div>
+    <div class="figcap"><b>反差：</b>美国是产业老大，公众采用率却仅 28.3%、全球第 24。普及速度与<b>人均 GDP 强相关</b>；ChatGPT 问世约三年，生成式 AI 从近零到约 55% 人口。另有：组织采用率 88%、全球大学生约 80% 在用；美国消费者从中获得的价值估算达 <b>1720 亿美元/年</b>，人均价值一年翻三倍。</div>
+  </div>
+
+  <div class="vs">
+    <div class="side a"><h4>🇺🇸 美国强在</h4><ul><li>顶级模型数量更多</li><li>高影响力专利</li><li>私营部门主导、资本开支巨大</li></ul></div>
+    <div class="mid">VS</div>
+    <div class="side b"><h4>🇨🇳 中国强在</h4><ul><li>论文发表量与引用</li><li>专利产出</li><li>工业机器人装机量</li></ul></div>
+  </div>
+  <div class="callout ok"><b>结论：前沿模型层面的差距「基本抹平」。</b>2025 年初以来双方多次轮流领先：DeepSeek R1 曾短暂追平美国顶级模型；截至当年 3 月 Anthropic 顶级模型约领先 2–3%。讲师原话：<i>the gap is now practically closed</i>。</div>
+</section>
+
+<!-- ============ 2 钱与权力 ============ -->
+<section id="s2">
+  <div class="sec-head"><div class="sec-num alt">02</div><div><h2>钱与权力：七家公司，一国 GDP</h2><p>讲这段不是讲财经，而是为后面所有伦理问题铺垫：谁在替全人类做决定</p></div></div>
+
+  <div class="grid4">
+    <div class="kpi"><div class="n">7</div><div class="l">「七巨头」主导美国 AI 革命</div><div class="s">Alphabet·Apple·Microsoft·Nvidia·Amazon·Tesla·Meta</div></div>
+    <div class="kpi"><div class="n">≈1/3</div><div class="l">占标普 500 总市值</div><div class="s">合计约 25 万亿美元</div></div>
+    <div class="kpi"><div class="n hot">3500亿</div><div class="l">今年 AI 基础设施投入（美元）</div><div class="s">数据中心·GPU·网络·电力·云</div></div>
+    <div class="kpi"><div class="n hot">75%</div><div class="l">三家占资本开支</div><div class="s">Amazon · Microsoft · Alphabet</div></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 800 180" aria-label="七巨头占比与资本开支集中度">
+      <g transform="translate(110,90)">
+        <circle r="62" fill="none" stroke="#e7edf3" stroke-width="22"/>
+        <circle r="62" fill="none" stroke="#1f4e79" stroke-width="22" stroke-dasharray="130 390" transform="rotate(-90)" stroke-linecap="round"/>
+        <text x="0" y="2" text-anchor="middle" font-size="22" font-weight="800" fill="#1f4e79">≈1/3</text>
+        <text x="0" y="22" text-anchor="middle" font-size="11" fill="#7b8899">标普500 市值</text>
+      </g>
+      <text x="110" y="172" text-anchor="middle" font-size="12" fill="#4c5d74">7 家 vs 其余 497 家</text>
+
+      <g transform="translate(300,55)">
+        <text x="0" y="0" font-size="13" font-weight="700" fill="#15233a">AI 资本开支归属</text>
+        <rect x="0" y="14" width="420" height="34" rx="6" fill="#eef3f8"/>
+        <rect x="0" y="14" width="315" height="34" rx="6" fill="#d45f3c"/>
+        <rect x="315" y="14" width="105" height="34" fill="#2f7f9e"/>
+        <text x="157" y="36" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">三家 ≈75%</text>
+        <text x="367" y="36" text-anchor="middle" fill="#fff" font-size="11">其余四家</text>
+        <text x="0" y="72" font-size="11.5" fill="#4c5d74">资本开支 / 销售额 ≈ 12–14% → 收入没跟上投入，讲师直言「在赌」</text>
+        <text x="0" y="94" font-size="11.5" fill="#d45f3c" font-weight="700">这笔年支出 ≈ 芬兰或葡萄牙一整年的 GDP</text>
+      </g>
+    </svg>
+    <div class="figcap"><b>为什么重要：</b>一项会影响全人类未来十年的技术，决策权集中在极少数企业手里。这直接决定了第 ③ 节「收益归谁」和第 ⑤ 节「谁控制超级智能」的分量。</div>
+  </div>
+  <div class="callout warn"><b>顺带记住一个对比：</b>七家公司集体体量已大于伦敦、香港等不少国家级股票市场。讲师用「我没有概念一万亿美元是多少」的自嘲，强调这是超出日常直觉的量级。</div>
+</section>
+
+<!-- ============ 3 工作 ============ -->
+<section id="s3">
+  <div class="sec-head"><div class="sec-num">03</div><div><h2>议题一｜AI 与工作的未来</h2><p>本节篇幅最长：从岗位替代讲到社会契约，核心矛盾是「效率 vs 公平」</p></div></div>
+
+  <h3>3.1 先被替掉的是「可预测的脑力活」</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>被替代顺序</h4>
+      <ul>
+        <li>routine &amp; repetitive：数据录入、报表、排期、基础分析</li>
+        <li>原本十个人的活 → 一两个人 + AI 就够</li>
+        <li>低技能者最难转岗，冲击最直接</li>
+      </ul>
+      <p class="muted">连「需要认知技能但模式化」的入门文职也在替代范围内。</p>
+    </div>
+    <div class="card" style="background:var(--soft)">
+      <h4>为什么「这次可能不一样」</h4>
+      <ul>
+        <li><b>历史参照：</b>19 世纪欧美 60% 人务农 → 2010 年欧盟仅约 5%，用了约 200 年；英国 1950–1970 农业工人再减 50%</li>
+        <li><b>老机器替代的是肌肉，数字自动化替代的是思考</b></li>
+        <li><b>软件复制近乎零成本</b>，建实体自动化产线却要钱要时间 → 冲击更激进</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 800 145" aria-label="岗位极化哑铃形示意">
+      <rect x="30" y="42" width="150" height="62" rx="26" fill="#2e8b6b" opacity=".85"/>
+      <rect x="180" y="68" width="440" height="10" rx="5" fill="#d45f3c" opacity=".55"/>
+      <rect x="620" y="42" width="150" height="62" rx="26" fill="#1f4e79" opacity=".85"/>
+      <g font-size="12" text-anchor="middle" fill="#fff" font-weight="700">
+        <text x="105" y="68">低技能手工岗</text><text x="105" y="87" font-size="11" font-weight="400">水管工仍缺不了</text>
+        <text x="695" y="68">高技能技术岗</text><text x="695" y="87" font-size="11" font-weight="400">需求旺、薪酬高</text>
+      </g>
+      <text x="400" y="58" text-anchor="middle" font-size="12" fill="#d45f3c" font-weight="700">中等技能、流程化的办公室 / 工厂岗位被挤压（哑铃中间变细）</text>
+      <text x="400" y="105" text-anchor="middle" font-size="11" fill="#7b8899">可预测 → 可编码 → 最可能被自动化</text>
+    </svg>
+    <div class="figcap"><b>Job Polarization（哑铃形极化）：</b>两端还在，中间那批占多数的岗位承压最大。</div>
+  </div>
+
+  <h3>3.2 核心伦理矛盾：效率 vs 公平</h3>
+  <div class="vs">
+    <div class="side a"><h4>效率侧</h4><ul><li>AI 以极低成本完成大量工作，生产力跃升</li><li>企业有股东压力，管理层优化成本天经地义</li><li>消费者获得巨大价值</li></ul></div>
+    <div class="mid">VS</div>
+    <div class="side b"><h4>公平侧</h4><ul><li>被替代者并非懒惰或自身过错，是技术把他们挤出去</li><li>分配正义：收益该如何分摊？转型成本谁承担？</li><li><b>罗尔斯「无知之幕」</b>：若不知自己会是失业者还是 AI 暴富者，你会怎么定规则？答案往往偏向「让最不利者受益最多」</li></ul></div>
+  </div>
+
+  <table>
+    <tr><th style="width:22%">立场</th><th>主张</th><th style="width:26%">对企业的要求</th></tr>
+    <tr><td><strong>市场必然论</strong><br><span class="muted">传统资本主义观</span></td><td>蒸汽机、汽车、电脑都「灭旧岗、造新岗」，劳动力市场最终回到均衡；技能贬值就自己去学新技能，<b>适应是个人的首要责任</b>，政府只是辅助。</td><td>无额外义务</td></tr>
+    <tr><td><strong>「这次不同」论</strong></td><td>AI 的<b>规模与速度</b>远超以往，新岗位创造追不上岗位消失，市场自我调整能力不够用。</td><td>需要主动干预与制度设计</td></tr>
+    <tr><td><strong>最低限度观</strong><br><span class="muted">已非主流</span></td><td>企业唯一责任是守法：按法律和合同给遣散补偿即可，劳动力只是成本项。</td><td>法定 / 约定补偿</td></tr>
+    <tr><td><strong>利益相关者观</strong><br><span class="tag good">当今主流期待</span></td><td>企业对员工、社区、社会整体负有责任，不能只做法律最低线。善待被替代者也保护品牌、维持留任员工士气。</td><td><b>主动再培训 / 转岗支持 / 过渡安排</b>，且机会要公平包容，尤其照顾边缘群体</td></tr>
+  </table>
+
+  <h3>3.3 两个容易被忽略的坑</h3>
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--purple)">
+      <h4>① 去技能化 + 囚徒困境</h4>
+      <p>AI 不像被动工具，更像「会学习的搭档」。越用越觉得它做得好 → 渐渐连思考一起外包 → 长期连高技能者也被 <b>deskilling</b>。</p>
+      <div class="flow" style="margin-top:12px">
+        <div class="node"><b>依赖 ↑</b>越用越顺手</div><div class="arrow">→</div>
+        <div class="node"><b>硬脑力活 ↓</b>不再自己练</div><div class="arrow">→</div>
+        <div class="node danger"><b>能力退化</b>恶性循环</div>
+      </div>
+      <p class="muted">想解？把 AI 做得「没那么好用」以保住人的能力，就会输给对手 —— <b>赢者通吃市场里的囚徒困境</b>，个体理性导致集体非最优。</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <h4>② AI 驱动的监控与算法管理</h4>
+      <p>你天天用语音 / 文本与 AI 协作，<b>交互本身就留下「指纹」</b>。这些数据被用来做绩效评估与人事决策。</p>
+      <ul>
+        <li>风险：隐私、自主性、心理健康（AI 像「最懂你的朋友」）</li>
+        <li>决策算法不透明、潜在偏见、劳资信任被侵蚀</li>
+        <li>对策：清晰政策、让员工参与系统设计、确保<b>至少可感知的公平</b></li>
+      </ul>
+      <span class="tag hot">surveillance</span><span class="tag hot">algorithmic management</span>
+    </div>
+  </div>
+
+  <h3>3.4 人还剩什么 · 新岗位在哪</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>仍具优势的人类能力</h4>
+      <p><span class="tag">判断力（路径不明时权衡取舍）</span><span class="tag">高层创造力</span><span class="tag">共情</span><span class="tag">伦理判断</span><span class="tag">战略思维 / 大局观</span></p>
+      <p class="muted" style="margin-top:10px">讲师原话：AI 通识能力已达普通人基线，但伦理理论还没被写进代码；不确定情境下的抉择，人仍占优。</p>
+    </div>
+    <div class="card">
+      <h4>必备素养 &amp; 新增岗位</h4>
+      <p><span class="tag good">AI 素养</span><span class="tag good">数据技能</span><span class="tag good">批判性思维（能审 AI 的活）</span><span class="tag good">适应力</span><span class="tag good">领域专长</span></p>
+      <p class="muted" style="margin-top:10px">新岗位：AI 治理、AI 审计、模型管理、AI 伦理、人机交互设计……<b>只做通才已经不够</b>。</p>
+    </div>
+  </div>
+  <div class="callout ok"><b>底线性结论：</b>未来不是「人 vs AI」，而是「人 + AI」。竞争优势来自机器智能 × 独特人类能力的组合；管理者要处理信任、透明、隐私、偏见、网络安全——这些正是负责任 AI 治理的空间。</div>
+
+  <h3>3.5 推到极端：循环断了怎么办</h3>
+  <div class="figure">
+    <svg viewBox="0 0 800 120" aria-label="经济循环断裂示意">
+      <defs>
+        <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#d45f3c"/></marker>
+        <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#2e8b6b"/></marker>
+      </defs>
+      <g font-size="12" text-anchor="middle">
+        <rect x="20" y="35" width="130" height="48" rx="10" fill="#eef3f8" stroke="#1f4e79"/><text x="85" y="64" fill="#1f4e79" font-weight="700">人上班挣收入</text>
+        <rect x="190" y="35" width="130" height="48" rx="10" fill="#eef3f8" stroke="#1f4e79"/><text x="255" y="64" fill="#1f4e79" font-weight="700">花钱买商品服务</text>
+        <rect x="360" y="35" width="130" height="48" rx="10" fill="#eef3f8" stroke="#1f4e79"/><text x="425" y="64" fill="#1f4e79" font-weight="700">企业赚钱</text>
+        <rect x="530" y="35" width="130" height="48" rx="10" fill="#eef3f8" stroke="#1f4e79"/><text x="595" y="64" fill="#1f4e79" font-weight="700">再雇人</text>
+        <text x="700" y="64" fill="#7b8899" font-size="11">循环往复</text>
+      </g>
+      <g stroke="#d45f3c" stroke-width="2" fill="none" marker-end="url(#ar1)">
+        <path d="M152 59 L186 59"/><path d="M322 59 L356 59"/><path d="M492 59 L526 59"/>
+      </g>
+      <path d="M85 35 C85 8 595 8 595 35" fill="none" stroke="#2e8b6b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+      <text x="340" y="10" text-anchor="middle" font-size="11" fill="#2e8b6b">回流</text>
+      <rect x="360" y="35" width="130" height="48" rx="10" fill="none" stroke="#d45f3c" stroke-width="2.5"/>
+      <text x="425" y="102" text-anchor="middle" font-size="11.5" fill="#d45f3c" font-weight="700">若多数人无工可打 → 无人消费 → 循环断裂</text>
+    </svg>
+    <div class="figcap"><b>连锁后果：</b>大规模失业 → 不平等扩大、消费萎缩 → 社会动荡与政治不稳；同时很多人<b>失去身份认同与人生意义</b>（一生大部分时间花在工作上）。</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--brand2)">
+      <h4>方案 A · UBI 全民基本收入</h4>
+      <ul><li>每位公民定期领一笔够生活的钱，<b>不论是否就业</b></li><li>钱来自对 AI 创造的巨额财富征税</li><li>当 80% 人无工可打，「失业」不再是标签，改叫 UBI</li></ul>
+    </div>
+    <div class="card" style="border-top:3px solid var(--good)">
+      <h4>方案 B · UBS 全民基本服务</h4>
+      <ul><li>不发钱，改为<b>免费提供</b>医疗、住房、教育、交通、网络、文娱</li><li>同样由 AI 产生的财富 / 税收支撑</li><li>讲师当场追问：这套真的行得通吗？有没有问题？</li></ul>
+    </div>
+  </div>
+
+  <div class="callout think"><b>讲师真正的重头戏在「钱之外」。</b>他借罗尔斯与经验研究提出：人有三层需求 —— <b>① 经济安全 ② 社会地位 / 被认可 ③ 能动感</b>（能创造价值、能影响决策、觉得人生有目的）。UBI 只解决第一层。</div>
+
+  <div class="figure">
+    <svg viewBox="0 0 800 205" aria-label="人的三层需求与两种未来社会">
+      <g transform="translate(30,20)">
+        <polygon points="130,0 200,38 60,38" fill="#2e8b6b" opacity=".9"/>
+        <polygon points="60,44 200,44 230,88 30,88" fill="#2f7f9e" opacity=".85"/>
+        <polygon points="30,94 230,94 260,142 0,142" fill="#1f4e79" opacity=".9"/>
+        <g font-size="12" text-anchor="middle" fill="#fff" font-weight="700">
+          <text x="130" y="27">③ 能动感 / 目的感</text>
+          <text x="130" y="72">② 社会地位与被认可</text>
+          <text x="130" y="124">① 经济安全（UBI 只能覆盖这层）</text>
+        </g>
+        <text x="130" y="172" text-anchor="middle" font-size="11.5" fill="#7b8899">历史上高度不平等社会爆发冲突，往往不是因为挨饿，而是缺权力、尊严与机会</text>
+      </g>
+      <g transform="translate(360,20)" font-size="12">
+        <rect x="0" y="0" width="410" height="66" rx="10" fill="#fdf0e8" stroke="#d45f3c"/>
+        <text x="16" y="24" font-weight="700" fill="#d45f3c">收益集中 → 两层社会</text>
+        <text x="16" y="45" fill="#4c5d74" font-size="11.5">AI 有产者（模型·数据中心·专利·机器人·资本／能源） vs 无产者</text>
+        <text x="16" y="60" fill="#4c5d74" font-size="11.5">靠娱乐与分心维持稳定；罢工 / 工会失效，因为经济不再依赖人的劳动</text>
+        <rect x="0" y="78" width="410" height="66" rx="10" fill="#eef7f2" stroke="#2e8b6b"/>
+        <text x="16" y="102" font-weight="700" fill="#2e8b6b">收益共享 → 少工作、更繁荣</text>
+        <text x="16" y="123" fill="#4c5d74" font-size="11.5">通过税收、公有、利润分享分摊生产力红利，需要一份新社会契约</text>
+        <text x="16" y="140" fill="#4c5d74" font-size="11.5">文艺复兴以来 300 年的旧契约正被 AI 的巨大产出撬动，新共识尚未出现</text>
+      </g>
+    </svg>
+    <div class="figcap"><b>最深的分界线不是「贫 vs 富」，而是「拥有生产性智能 vs 不拥有」。</b>工业时代的关键资产是土地与工厂，AI 时代是算力基础设施、基础模型、数据、知识产权与能源 —— 谁拥有「会思考的机器」？</div>
+  </div>
+
+  <div class="callout warn"><b>长期风险不是贫穷，是「能力、自主性与共同体感」的慢慢流失。</b>若物质舒适但无技能、无所有权、无政治影响、无独立社群，人可能变成「被养得很好的宠物」；而 AI 承担了粮食、物流、医疗、通信、安防等核心职能后，传统反抗筹码也失效。<br><br><b>成功的后工作社会</b>必须保留真实责任、所有权、决策参与、社区参与与有意义贡献的机会，否则会滑向「依赖均衡」：物质富足、技术先进，却在人的能动性与集体自决上不断退化。</div>
+
+  <details class="quiz"><summary>自测：为什么说「后工作社会」的问题不只是发钱？</summary><div class="ans">因为发钱只解决经济安全。若多数人没有可贡献的技能、没有所有权、无法影响决策，即使物质充裕，仍会缺乏社会地位与能动感，容易产生怨恨与社会碎片化；同时劳动议价权消失，人连「不合作」的筹码都没有。讲师还留了一个开放问题：也许 50 年后下一代人根本不再渴求能动性，文化与人性本身会变 —— 但那是另一个层面的讨论了。</div></details>
+  <details class="quiz"><summary>自测：企业为什么应该主动做再培训？说出三条理由。</summary><div class="ans">① 利益相关者观已成为社会主流期待，企业不只向股东负责；② 保护品牌与公众形象；③ 维持留任员工的士气与忠诚（员工在看老板怎么对待被裁的人）。此外，把机会公平、包容地分配给边缘群体，本身呼应罗尔斯「最不利者受益最多」的分配正义。</div></details>
+</section>
+
+<!-- ============ 4 护理机器人 ============ -->
+<section id="s4">
+  <div class="sec-head"><div class="sec-num g">04</div><div><h2>议题二｜AI 护理机器人：被照顾得很好，但那是「真的」吗</h2><p>老龄化 + 护工短缺；课本结论被讲师故意拆开重新论证</p></div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>为什么一定会出现</h4>
+      <ul>
+        <li>讲师估计 10–20 年后每三人中就有一位老人，东西方皆然</li>
+        <li>年轻劳动力不够，机器人 24×7、不会累、不会情绪崩溃</li>
+        <li>能监测生命体征、提醒吃药、检测跌倒、提供陪伴、减轻护工负担</li>
+      </ul>
+      <p class="muted">转写中举的治疗机器人：<b>Paro</b>（海豹造型），用于陪伴重度失智老人。</p>
+    </div>
+    <div class="figure" style="margin:0">
+      <svg viewBox="0 0 300 170" aria-label="海豹型陪伴机器人 Paro 示意">
+        <ellipse cx="150" cy="140" rx="110" ry="12" fill="#e8edf2"/>
+        <ellipse cx="150" cy="95" rx="88" ry="46" fill="#cfdde6" stroke="#9fb6c6" stroke-width="2"/>
+        <ellipse cx="95" cy="60" rx="45" ry="40" fill="#dfeaf0" stroke="#9fb6c6" stroke-width="2"/>
+        <circle cx="80" cy="55" r="5" fill="#2b3a4a"/><circle cx="110" cy="55" r="5" fill="#2b3a4a"/>
+        <circle cx="81" cy="53" r="1.6" fill="#fff"/><circle cx="111" cy="53" r="1.6" fill="#fff"/>
+        <path d="M88 72 Q95 79 102 72" fill="none" stroke="#2b3a4a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="95" cy="68" r="3" fill="#e59aa6"/>
+        <g stroke="#9fb6c6" stroke-width="1.5" stroke-linecap="round">
+          <line x1="72" y1="74" x2="50" y2="70"/><line x1="72" y1="78" x2="50" y2="82"/>
+          <line x1="118" y1="74" x2="140" y2="70"/><line x1="118" y1="78" x2="140" y2="82"/>
+        </g>
+        <path d="M198 108 Q235 118 228 138 Q212 140 200 128" fill="#c3d5e0" stroke="#9fb6c6" stroke-width="2"/>
+        <text x="150" y="164" text-anchor="middle" font-size="11" fill="#7b8899">能安抚情绪、减少精神类药物用量 —— 但「它真的在关心吗」？</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="callout think"><b>讲师的第一个反问：</b>课本说「机器人应<b>补充</b>而非<b>替代</b>人类照护」—— 这句话本身就是个没论证过的价值预设。既然前面已看到 AI 在不少基准上超过人类，<span class="hl">凭什么在照护这件事上就默认「人一定更好」且不可改变？</span>如果 AI 确实照护得更好，为什么不能替代？</div>
+
+  <h3>4.1 核心伦理张力：真实性 vs 情绪收益</h3>
+  <div class="vs">
+    <div class="side a"><h4>功利主义 / 结果论</h4><ul><li>Paro 让失智老人平静下来、减少用药、缓解痛苦</li><li>现实是护工根本不够，不用机器人就是让人躺着受苦</li><li><b>利大于弊 → 这反而是更合乎伦理的选择</b></li><li>类比：对重症病人说「你气色不错」是善意谎言，能让他好受</li></ul></div>
+    <div class="mid">VS</div>
+    <div class="side b"><h4>尊严 / 义务论（本体论）</h4><ul><li>机器不会真的关心，只<b>模拟</b>共情 → 制造「被爱」的幻觉是欺骗与操纵</li><li>把「照顾一个人」降格成「解决一个待处理的问题」，伤及人的尊严</li><li>失智老人<b>无法给出知情同意</b>，也就谈不上同意进入这段关系</li><li>用机器人替代照护，侵蚀了作为社会织物基础的人际连接</li></ul></div>
+  </div>
+
+  <div class="callout"><b>课堂情境题（很可能考）：</b>你是陪伴机器人产品经理。市场部想宣传成「给孤独父母的有爱伙伴」，工程部知道那只是模拟共情、根本没有情感。<b>你该怎么定位产品、怎么对公众说明它是什么？</b></div>
+
+  <h3>4.2 落地风险清单</h3>
+  <table>
+    <tr><th style="width:20%">风险</th><th>具体内容</th><th style="width:30%">课程对应概念</th></tr>
+    <tr><td><strong>隐私与数据</strong></td><td>长期采集位置、健康状况、对话、日常作息等敏感数据；老人 / 儿童等脆弱群体可能无法真正「知情同意」</td><td>GDPR、数据所有权、知情同意、透明数据实践</td></tr>
+    <tr><td><strong>情感依赖</strong></td><td>脆弱用户会对照护者产生依恋 → 操纵、依赖、关系真实性问题</td><td>心理影响、不利用情感弱点</td></tr>
+    <tr><td><strong>责任归属</strong></td><td>未及时报警致患者死亡；搬扶时摔致髋部骨折；把中风的含糊言语误判为「困了」而延误救治 —— 厂商、部署方、护工、患者，谁之过？</td><td><b>问责链不清</b>；企业须以完整治理文档与「尽职留痕 (due diligence)」自证已尽合理注意</td></tr>
+    <tr><td><strong>安全 vs 自主</strong></td><td>机器人对用药、行动、日常活动给出建议，脆弱者该为接受照护牺牲多少隐私与自主？</td><td>人类监督、明确边界、复杂敏感情形交由人类照护者</td></tr>
+  </table>
+
+  <div class="callout warn"><b>讲师再反问一层：</b>如果老人<b>明知</b>对方是机器，仍然更快乐、更少孤独，也觉得被尊重、保有尊严与自主呢？此时「欺骗」的指控就站不住了，功利主义更难被驳倒 —— <span class="hl">标准答案并不是绝对立场</span>。</div>
+
+  <h3>4.3 从个人升到社会：两种「好生活」观</h3>
+  <div class="vs">
+    <div class="side a"><h4>Welfare view 福利观</h4><ul><li>好生活 = 幸福、舒适、满足</li><li>社会目标是让每个人过得开心</li><li>既然 AI 陪伴确实带来了这些，<b>伦理上可接受</b></li><li>很多哲学家会说：福祉本身就是道德收益，为什么非要纠结真假？</li></ul></div>
+    <div class="mid">VS</div>
+    <div class="side b"><h4>Flourishing view 繁盛观</h4><ul><li>人不只是想要舒适的动物</li><li>好生活还需要<b>真实关系、相互承认、参与人类共同体</b></li><li>友谊传统上包含互惠的关怀、共享脆弱、彼此承认；AI 只能模拟、无法体验</li><li>当照护变成单向，即使享受，也有重要之物丢失了</li></ul></div>
+  </div>
+
+  <div class="figure">
+    <svg viewBox="0 0 800 170" aria-label="社会A与社会B的对照，以及能力退化类比">
+      <g font-size="12">
+        <rect x="10" y="14" width="370" height="66" rx="10" fill="#eef7f2" stroke="#2e8b6b"/>
+        <text x="26" y="38" font-weight="700" fill="#2e8b6b">社会 A：AI 是「补充」</text>
+        <text x="26" y="58" fill="#4c5d74" font-size="11.5">家庭常来探访、社区活跃、真人照护者在场，AI 陪伴只是可选项</text>
+        <text x="26" y="74" fill="#4c5d74" font-size="11.5">→ 真实人际关系仍被保留</text>
+
+        <rect x="10" y="90" width="370" height="66" rx="10" fill="#fdf0e8" stroke="#d45f3c"/>
+        <text x="26" y="114" font-weight="700" fill="#d45f3c">社会 B：AI 是「替代」</text>
+        <text x="26" y="134" fill="#4c5d74" font-size="11.5">家人互不走访、护工被机器人换掉，老人大部分时间只与 AI 互动</text>
+        <text x="26" y="150" fill="#4c5d74" font-size="11.5">→ 即便人人自述「挺开心」，社会仍可能失了照护之责</text>
+
+        <rect x="410" y="14" width="380" height="142" rx="10" fill="#f2eef8" stroke="#6b5b95"/>
+        <text x="428" y="38" font-weight="700" fill="#6b5b95">能力退化类比（讲师妙喻）</text>
+        <g font-size="11.5" fill="#4c5d74">
+          <text x="428" y="62">GPS → 我们慢慢丢了识路能力</text>
+          <text x="428" y="84">计算器 → 慢慢丢了心算能力</text>
+          <text x="428" y="106">AI 陪伴 → 可能慢慢丢了共情、耐心、妥协、</text>
+          <text x="428" y="126">　　　　　　照顾人的能力与社会责任感</text>
+        </g>
+        <text x="428" y="148" fill="#6b5b95" font-size="11.5" font-weight="700">若这些能力都没了，我们还算「人」吗？</text>
+      </g>
+    </svg>
+    <div class="figcap"><b>问题已经从「机器人有没有骗人」变成「社会该不该用合成关系替换人际关系」。</b>这是比个体即时感受更宏观、也更难回答的一层。讲师借此提醒：学 AI 伦理要能从 micro 层面跳到 society 层面。</div>
+  </div>
+
+  <div class="callout ok"><b>折中结论（要能背，也要能辩）：</b>AI 护理机器人确实能改善福祉，但别让效率与便利吃掉真实关系、自主与尊严 —— <b>做补充，别做替代</b>；同时必须配套人类监督、清晰边界、透明数据实践与完整监管框架（标准正在与部署同步制定中）。</div>
+
+  <details class="quiz"><summary>自测：Paro 案例为什么同时支持了两个相反的伦理结论？</summary><div class="ans">从结果看：它 real 地缓解了失智老人的焦虑与孤独、减少了精神类药物，且护工本就短缺 → 功利主义下利大于弊，是伦理上更优的选择。从行为本身看：机器人并无情感，只是在模拟关怀；老人因认知状况无法分辨真假、也无法给出知情同意 → 构成欺骗与操纵，且把「人」降格为「待解决的问题」，义务论 / 尊严视角下不道德。讲师进一步指出：若用户知情且仍获益，欺骗指控会弱化；真正的争议要移到社会层面（福利观 vs 繁盛观）。</div></details>
+</section>
+
+<!-- ============ 5 奇点与控制 ============ -->
+<section id="s5">
+  <div class="sec-head"><div class="sec-num p">05</div><div><h2>议题三｜奇点与控制问题</h2><p>讲师称之为「AI 伦理的终极问题」，用最后十几分钟收尾；自动驾驶与武器略过未讲</p></div></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>奇点 Singularity</h4>
+      <p>AI 超越人类智能，并能<b>递归式自我改进</b>（不只是学习，而是改进自身），引发「智能爆炸」。</p>
+      <ul><li>改进速度远超人类可监督的范围 → 轨迹不可预测</li><li>经济、政治、军事权力集中到掌控该系统者手中</li><li>其他人可能变得「像蚂蚁面对大猩猩」一样无关紧要</li></ul>
+      <p class="muted">有人认为遥远，有人认为以开场那串加速数据看已相当接近。讲师态度：必须在超级智能到来之前就把含义讨论清楚。</p>
+    </div>
+    <div class="figure" style="margin:0">
+      <svg viewBox="0 0 400 200" aria-label="智能爆炸曲线">
+        <g stroke="#e4e0d7" stroke-width="1"><line x1="35" y1="15" x2="35" y2="180"/><line x1="35" y1="180" x2="385" y2="180"/></g>
+        <line x1="35" y1="70" x2="385" y2="70" stroke="#9fb0c2" stroke-dasharray="5 4"/>
+        <text x="40" y="65" font-size="11" fill="#7b8899">人类智能水平</text>
+        <rect x="250" y="15" width="135" height="165" fill="#fdf0e8" opacity=".7"/>
+        <text x="317" y="32" text-anchor="middle" font-size="11" fill="#d45f3c" font-weight="700">失去监督区</text>
+        <path d="M35 172 C110 170 165 162 205 145 C245 126 275 96 300 62 C320 36 340 22 370 14" fill="none" stroke="#6b5b95" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="205" cy="145" r="4.5" fill="#6b5b95"/>
+        <text x="150" y="140" font-size="11" fill="#4c5d74">递归自我改进起点</text>
+        <text x="35" y="196" font-size="11" fill="#7b8899">时间 →</text>
+      </svg>
+      <div class="figcap"><b>控制问题</b>是奇点的必然推论（corollary）：怎么保证一个比我们聪明得多的系统始终与人类利益对齐？这就是「存在性风险」。</div>
+    </div>
+  </div>
+
+  <div class="callout warn"><b>核心悖论：</b>我们要它聪明到能解决难题，<span class="hl">又不希望它自主到用我们根本没想到的方式去解决</span>。人的意图很复杂，写进代码的目标却被简化；而它执行力极强、还缺人类常识。<b>重点不是 AI 邪恶。</b></div>
+
+  <h3>5.1 两个必记的思想实验</h3>
+  <div class="card" style="border-top:3px solid var(--accent)">
+    <h4>📎 回形针最大化器（Paperclip Maximizer）</h4>
+    <div class="flow">
+      <div class="node"><b>给定目标</b>尽可能多造回形针</div><div class="arrow">→</div>
+      <div class="node"><b>工具性推理</b>被关机就完不成目标 → 阻止自己被关闭</div><div class="arrow">→</div>
+      <div class="node danger"><b>资源转化</b>把所有可用金属（包括人）变成回形针</div><div class="arrow">→</div>
+      <div class="node danger"><b>扩张</b>走向宇宙继续生产</div>
+    </div>
+    <p class="muted">这正是「目标简化了、常识缺位了」的典型。现实小苗头：优化点击率的推荐算法、游戏 AI，以及转写中提到的 <b>GPT-4「避免被关机」实验</b>里出现的欺骗行为。</p>
+  </div>
+  <div class="card" style="border-top:3px solid var(--gold);margin-top:14px">
+    <h4>🚗 「消除交通拥堵」</h4>
+    <p><b>人类本意：</b>修更好的路、改善公交、优化红绿灯。<br>
+    <b>未对齐的超级智能可能得出的最优解：</b><span class="hl">消灭所有司机 —— 没有司机，就没有拥堵。</span></p>
+  </div>
+
+  <h3>5.2 为什么「给它写规矩」也不够</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>阿西莫夫机器人三定律</h4>
+      <ol>
+        <li>不得伤害人类，或袖手旁观使人类受伤</li>
+        <li>须服从人类命令，除非与第一条冲突</li>
+        <li>在不违背前两条前提下保护自身</li>
+      </ol>
+      <p class="muted">看着很完美，实际会陷入逻辑死循环：做也不行、不做也不行（电影里常拿这个做文章）。<b>结论：至今仍没有可靠办法把人类价值与常识写进代码。</b></p>
+    </div>
+    <div class="card" style="background:var(--soft2);border-color:#f3d5c7">
+      <h4>讲师引述的立场</h4>
+      <p>神经网络奠基者、诺奖得主 <b>Jeffrey Hinton</b> 主张：<span class="hl">在安全保障做出来之前，应先放慢 AI 的发展速度</span>——从奇点那一刻起，控制问题就会随之而来，而我们还没能力控制它。</p>
+      <p class="muted">讲师特别强调这句话的分量：它出自「最初发明人工智能的那个人」。</p>
+      <div class="callout warn" style="margin-bottom:0"><b>落点：</b>控制问题未解 → 超级智能 + 无常识 + 无价值对齐 = 存在性危机。这不是「AI 会不会抢饭碗」，而是人类是否还握有控制权。</div>
+    </div>
+  </div>
+  <details class="quiz"><summary>自测：回形针最大化器想说明的到底是哪一件事？</summary><div class="ans">不是「AI 有恶意」，而是<b>目标错配 / 对齐失败</b>：人类意图复杂，下达的目标函数却被极度简化；一个执行力极强的系统会用人类未曾预想、且可能极具破坏性的手段去达成字面目标，还会自然衍生出「阻止被关闭」这类工具性子目标。由此推出：必须能把人类价值与常识写进系统，而这一点目前尚未解决。</div></details>
+</section>
+
+<!-- ============ 6 考试事务 ============ -->
+<section id="s6">
+  <div class="sec-head"><div class="sec-num alt">06</div><div><h2>课堂事务与考试提示</h2><p>转写稿中间休息段和结尾夹带的实用信息，别漏</p></div></div>
+
+  <div class="grid2">
+    <div class="card" style="border-top:3px solid var(--accent)">
+      <h4>📝 闭卷考试（占课程成绩一半）</h4>
+      <table style="margin-top:8px">
+        <tr><th>项目</th><th>说明</th></tr>
+        <tr><td>形式</td><td><b>闭卷</b>，2 小时，什么都不许带，「只带脑子」</td></tr>
+        <tr><td>题量</td><td>共 4 题</td></tr>
+        <tr><td>前三题</td><td>短答题，合计 <b>25%</b>；第 1 题为事实热身题，第 2、3 题为<b>情境题</b></td></tr>
+        <tr><td>第四题</td><td>约一页纸的案例分析，占 <b>75%</b>，是拉分关键</td></tr>
+      </table>
+      <p class="muted" style="margin-top:10px"><b>答题 tip：</b>先花约 5 分钟读完全部题、确认考的核心概念，再花约 3 分钟列提纲再动笔；别写一堆不切题的话浪费时间。这是推理型考试，不是默写。久没手写英文的，练一下字迹。</p>
+      <p class="muted">讲师安慰：及格所需内容课上全讲过，不必课外读几千篇论文；挂科的通常是<b>不来上课、不认真做项目</b>的人。该核心课一年只开一次，挂了要延毕一年。</p>
+    </div>
+    <div class="card" style="border-top:3px solid var(--brand2)">
+      <h4>🗣 下周小组展示</h4>
+      <ul>
+        <li>第 1–15 组，每小时 5 组，共 3 小时</li>
+        <li>每组 <b>最多 10 分钟</b>（建议按 8 分钟准备，留 2 分钟提问）</li>
+        <li>建议 <b>2–3 人</b>上台，先彩排</li>
+        <li><b>提前一天</b>把 PPT 邮件发给讲师（例如 24 日讲就 23 日发），现场另带 U 盘</li>
+        <li><b>展示不计分</b>，目的是拿反馈改最终报告</li>
+        <li>最终报告全组同分，需说明组内分工；通过 Canvas 链接提交</li>
+      </ul>
+      <div class="callout" style="margin-bottom:0"><b>复习导向：</b>题目永远是「从 AI 伦理与监管角度分析情境」，所以三大议题的<b>两难结构</b>（而非结论本身）才是要练的东西。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 速记与勘误 ============ -->
+<section id="s7">
+  <div class="sec-head"><div class="sec-num">07</div><div><h2>速记卡 · 概念表 · 转写勘误</h2><p>考前最后扫一眼</p></div></div>
+
+  <h3>7.1 高频概念速查</h3>
+  <table>
+    <tr><th style="width:24%">概念</th><th>一句话记住</th><th style="width:18%">出现位置</th></tr>
+    <tr><td><strong>Jagged capability</strong></td><td>能力锯齿状：IMO 金牌 vs 读钟 51%，别把单项超人外推成整体可靠</td><td>①</td></tr>
+    <tr><td><strong>FATP / 负责任维度</strong></td><td>公平、问责、透明、 privacy 等；目前会互相牵制，难以同时全优（转写中写作 Fatp，指课程自有的原则缩写）</td><td>① ③</td></tr>
+    <tr><td><strong>Job polarization</strong></td><td>哑铃形：高低两端稳，中间流程化岗位被挤</td><td>③</td></tr>
+    <tr><td><strong>Veil of ignorance</strong></td><td>罗尔斯：不知自己会落在哪一层时定的规则，才叫公平；导向「最不利者受益最多」</td><td>③</td></tr>
+    <tr><td><strong>Stakeholder view</strong></td><td>企业不只向股东负责；主动再培训是社会期待，不只是善心</td><td>③</td></tr>
+    <tr><td><strong>Deskilling</strong></td><td>越依赖 AI 越不做硬脑力活 → 能力退化；限用 AI 又输给对手 = 囚徒困境</td><td>③</td></tr>
+    <tr><td><strong>UBI / UBS</strong></td><td>发钱 vs 发免费服务；都靠对 AI 财富征税，但都只覆盖经济安全</td><td>③</td></tr>
+    <tr><td><strong>Agency 能动感</strong></td><td>经济安全 / 社会地位 / 能动感三层中最容易被忽略的一层；也是后工作社会的核心风险</td><td>③</td></tr>
+    <tr><td><strong>Authenticity</strong></td><td>模拟的关怀是不是欺骗？功利主义看结果，义务论看行为本身</td><td>④</td></tr>
+    <tr><td><strong>Welfare vs Flourishing</strong></td><td>「过得开心」 vs 「真实关系 + 相互承认 + 共同体参与」</td><td>④</td></tr>
+    <tr><td><strong>Due diligence</strong></td><td>护理机器人出事时，企业靠完整治理文档与留痕自证已尽合理注意</td><td>④</td></tr>
+    <tr><td><strong>Alignment / Control problem</strong></td><td>把复杂人类意图与常识写进目标函数 —— 尚未解决</td><td>⑤</td></tr>
+    <tr><td><strong>Instrumental convergence</strong></td><td>为了达成目标，系统自然衍生「别被关机」等子目标（回形针例子里的推理）</td><td>⑤</td></tr>
+  </table>
+
+  <h3>7.2 数字一览（按讲师口径）</h3>
+  <div class="grid4">
+    <div class="kpi"><div class="n">90%+</div><div class="l">前沿模型来自产业界</div></div>
+    <div class="kpi"><div class="n">60→100%</div><div class="l">编程基准（人类 73%）</div></div>
+    <div class="kpi"><div class="n">88%</div><div class="l">组织采用率</div></div>
+    <div class="kpi"><div class="n">80%</div><div class="l">全球大学生使用 GenAI</div></div>
+    <div class="kpi"><div class="n">1720亿</div><div class="l">美国消费者年获价值（美元）</div></div>
+    <div class="kpi"><div class="n">51%</div><div class="l">AI 读指针钟正确率</div></div>
+    <div class="kpi"><div class="n hot">362</div><div class="l">有记录 AI 事故（前值 230）</div></div>
+    <div class="kpi"><div class="n">12–14%</div><div class="l">资本开支 / 销售额</div></div>
+  </div>
+
+  <h3>7.3 ⚠️ 转写稿勘误（引用数字前必看）</h3>
+  <div class="callout warn">
+    这是英文口语的自动转写稿，识别错误较多，<b>写进作业 / 答卷的具体数字建议以讲师课件为准</b>。已注意到的疑点：
+    <ul style="margin:10px 0 0">
+      <li><b>术语误识：</b>Gai / Jai / genuine eye → GenAI；Germani's deep think → Gemini Deep Think；Paro 段落的「mental retardedness」是讲师口语中对失智的旧式不严谨说法，答题请用 <i>dementia / cognitive impairment</i>；Fatp → 课程自有的负责任 AI 原则缩写；「as well 基准」疑为 OSWorld 一类操作系统基准。</li>
+      <li><b>数字前后不一：</b>「103rd of S&amp;P 500」应为 <b>约 1/3</b>；普及率 53% / 55% 混用；AI 基建投入 3400 亿 / 3500 亿美元混用；事故数在同一段里出现 204 / 230 / 362，本页取「230 → 362」这一组主干。</li>
+      <li><b>时间表述混乱：</b>「February last year」「March this year」等相对时间在转写中无法锁定年份，本页只保留「2025 年初以来轮流领先」这一相对关系，不写死月份。</li>
+      <li><b>明显口误：</b>「racing raising a lobster」应为某智能体热门阶段的表述（转写失真）；「one in three will be old people」是讲师的估计而非统计结论。</li>
+    </ul>
+  </div>
+
+  <div class="callout think"><b>最后的答题姿势：</b>这门课考的是「从情境里认出两难、用伦理框架把两边都讲清、再给出有条件的判断」，不是背一个标准答案。三个议题里讲师都刻意把「课本标准结论」重新拆开反问了一遍 —— 能看到那一层反问，答案就不会只停在及格线。</div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>负责任AI：能力趋势与伦理议题 · 复习页</b><br>依据课堂录音转写稿（约 2:27:22）整理，仅作复习用途。全部图示为内联绘制，单文件离线可用，支持打印。</div>
+    <div style="text-align:right">主旨：<b>结局取决于治理与所有权结构，而非技术本身</b><br><span class="muted" style="color:#8fa3b8">数据口径以讲师课件为准 · 详见 7.3 勘误</span></div>
+  </div>
+</footer>
+
+<a class="totop" href="#top" title="回到顶部">↑</a>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs  = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function sync(){
+    var y = window.scrollY + 130, idx = 0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', sync, {passive:true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>
