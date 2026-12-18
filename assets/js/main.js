@@ -170,6 +170,43 @@
     sections.forEach(function (s) { so.observe(s); });
   }
 
+  // Keep the portfolio in view when switching between languages.
+  var portfolio = document.getElementById('ai');
+  var apps = document.getElementById('portfolio');
+  document.querySelectorAll('.lang-switch a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!portfolio) return;
+      var rect = portfolio.getBoundingClientRect();
+      if (rect.top < innerHeight / 2 && rect.bottom > innerHeight / 2) {
+        link.hash = apps && apps.getBoundingClientRect().top < innerHeight / 2 ? 'portfolio' : 'ai';
+      } else {
+        link.hash = '';
+      }
+    });
+  });
+
+  // Keep the video link usable even if the browser does not support dialogs.
+  var player = document.getElementById('product-player');
+  if (player && typeof player.showModal === 'function') {
+    var film = player.querySelector('video');
+    document.querySelectorAll('[data-play-film]').forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (!film.src) film.src = link.href;
+        player.showModal();
+        film.play().catch(function () { /* Native controls remain available. */ });
+      });
+    });
+    player.addEventListener('close', function () { film.pause(); });
+    player.addEventListener('click', function (event) {
+      if (event.target === player) player.close();
+    });
+  }
+
+
+
   /* ---------- 6. 打印前校准数字（避免导出到动画中间帧） ---------- */
   window.addEventListener('beforeprint', function () {
     document.querySelectorAll('[data-count][data-final]').forEach(function (el) {

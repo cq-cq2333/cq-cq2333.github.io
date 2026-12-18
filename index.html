@@ -32,14 +32,14 @@
   (function () {
     try {
       var stored = localStorage.getItem('lang');
-      if (stored === 'zh-tw') { location.replace('./zh-tw/'); return; }
-      if (stored === 'en') { location.replace('./en/'); return; }
+      if (stored === 'zh-tw') { location.replace('./zh-tw/' + location.hash); return; }
+      if (stored === 'en') { location.replace('./en/' + location.hash); return; }
       if (localStorage.getItem('geoDone')) return; // 只在首次访问时探测一次
       localStorage.setItem('geoDone', '1');
       var go = function (lang) {
         try { localStorage.setItem('lang', lang); } catch (e) {}
-        if (lang === 'zh-tw') location.replace('./zh-tw/');
-        else if (lang === 'en') location.replace('./en/');
+        if (lang === 'zh-tw') location.replace('./zh-tw/' + location.hash);
+        else if (lang === 'en') location.replace('./en/' + location.hash);
       };
       var pick = function (c) {
         c = String(c || '').toUpperCase();
@@ -85,7 +85,7 @@
       <a href="#results">成果</a>
       <a href="#experience">经历</a>
       <a href="#projects">案例</a>
-      <a href="#ai">AI 落地</a>
+      <a href="#ai">AI 作品集</a>
       <a href="#skills">能力</a>
       <a href="#contact">联系</a>
     </nav>
@@ -191,7 +191,7 @@
   <section class="section wrap" id="results">
     <p class="eyebrow">Highlights</p>
     <h2 class="section-title">做过什么</h2>
-    <p class="section-lede">六件有数字、有结论的事，一眼看完。</p>
+    <p class="section-lede">七件有数字、有结论的事，一眼看完。</p>
 
     <div class="bento">
 
@@ -245,6 +245,15 @@
         <h3 class="card-title">AI 自动化报告</h3>
         <p class="card-text">用 Codex / Open Claw 自动生成投资报告、投后管理报告与日报，把重复工作交给机器。</p>
       </article>
+
+      <a id="ai-highlight" class="card reveal wide portfolio-result" href="#portfolio">
+        <p class="card-kicker">AI Portfolio
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </p>
+        <div class="card-num"><span data-count="2">2</span><span class="unit">款</span></div>
+        <h3 class="card-title">AI 应用</h3>
+        <p class="card-text">OfferPilot 帮你管理求职全流程，《主角的旁白》让你以读者的视角重读自己的人生。</p>
+      </a>
     </div>
   </section>
 
@@ -415,10 +424,11 @@
     </div>
   </section>
 
-  <!-- ===================== AI 落地（差异化模块） ===================== -->
-  <section class="section wrap" id="ai">
+  <!-- ===================== AI Portfolio ===================== -->
+  <section class="section wrap" id="ai" aria-labelledby="portfolio-title">
     <p class="eyebrow">AI × Finance</p>
-    <h2 class="section-title">把 AI 真正用进投研流程</h2>
+    <h2 class="section-title" id="portfolio-title">AI 作品集</h2>
+    <h3 class="research-title">把 AI 真正用进投研流程</h3>
     <p class="section-lede">
       这是我区别于普通金融背景候选人的地方。<b>不是"会用 ChatGPT"</b>，而是把重复工作拆开、交给 Agent 跑，自己留出时间做判断。
     </p>
@@ -428,7 +438,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
         </div>
-        <h3 class="card-title">报告生成自动化</h3>
+        <h4 class="card-title">报告生成自动化</h4>
         <p class="card-text">用 Codex 与 Open Claw 串联模板、数据源与排版，自动产出投资报告、投后管理报告与日报，减少手工复制粘贴的差错。</p>
       </article>
 
@@ -436,7 +446,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </div>
-        <h3 class="card-title">数据挖掘辅助决策</h3>
+        <h4 class="card-title">数据挖掘辅助决策</h4>
         <p class="card-text">用 AI 抓取并分析工商注册数据与公开舆情，交叉印证标的的真实经营状况，为投资判断提供第三方视角。</p>
       </article>
 
@@ -444,7 +454,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg>
         </div>
-        <h3 class="card-title">材料核验与归档</h3>
+        <h4 class="card-title">材料核验与归档</h4>
         <p class="card-text">支持子基金设立材料的收集、交叉核验与归档，把"哪份文件和哪份对不上"这类问题在提交前就拦下来。</p>
       </article>
 
@@ -452,10 +462,61 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
         </div>
-        <h3 class="card-title">正在系统学 AI</h3>
+        <h4 class="card-title">正在系统学 AI</h4>
         <p class="card-text">2026 年入读香港城市大学 MSc Artificial Intelligence in Business，把实践里的直觉补成体系化的方法。</p>
       </article>
     </div>
+
+    <div class="products" id="portfolio">
+      <article class="card product">
+        <a class="product-cover" href="https://offerpilot-g0m54ho3htz.qoder.zone/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="打开 OfferPilot，图为岗位匹配示例">
+          <img src="assets/portfolio/offerpilot.svg" width="1000" height="400" loading="lazy" alt="">
+        </a>
+        <div class="product-body">
+          <div class="product-heading">
+            <h3>OfferPilot</h3>
+            <span class="product-platform">Web · 求职工作台</span>
+          </div>
+          <p class="product-hook">从寻找岗位到拿到 Offer，一站式管理求职全流程。</p>
+          <p class="card-text">我用 Qoder 开发了一个 AI 求职平台，集岗位聚合、智能匹配、简历定制、笔试刷题、AI 模拟面试和日程管理于一体。求职者可以针对不同岗位准备简历、练习面试，在同一张看板上跟进每次投递和面试安排。</p>
+          <div class="tags"><span class="tag">Qoder</span><span class="tag">岗位匹配</span><span class="tag">AI 面试</span><span class="tag">日程管理</span></div>
+          <div class="product-actions">
+            <a class="btn btn-primary btn-sm" href="https://offerpilot-g0m54ho3htz.qoder.zone/" target="_blank" rel="noopener noreferrer">在线体验 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <small>点「查看示例」，无需上传简历</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="card product">
+        <a class="product-cover book-cover" href="assets/portfolio/pangbai.mp4" data-play-film tabindex="-1" aria-label="观看《主角的旁白》演示">
+          <span><img src="assets/portfolio/day-xuanhuan.png" width="1080" height="2340" loading="lazy" alt=""></span>
+          <span><img src="assets/portfolio/day-detail.png" width="1080" height="2340" loading="lazy" alt=""></span>
+        </a>
+        <div class="product-body">
+          <div class="product-heading">
+            <h3 lang="zh">主角的旁白</h3>
+            <span class="product-platform">Android · AI 语音日记</span>
+          </div>
+          <p class="product-hook">人生的主角是你，读者也是你。</p>
+          <p class="card-text">我用 Codex 辅助开发了这款语音日记。它在手机上转写语音，再由大语言模型把日常经历写成小说。你可以从七种文体中选一种，跟着旁白，以读者的视角重温自己的人生，发现身在其中时忽略的细节。</p>
+          <div class="tags"><span class="tag">Codex</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">语音识别</span><span class="tag">LLM</span></div>
+          <div class="product-actions">
+            <a class="btn btn-primary btn-sm" href="assets/portfolio/pangbai.mp4" data-play-film>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor" stroke-linejoin="round"/></svg>
+              看 68 秒演示
+            </a>
+            <a class="product-source" href="https://github.com/cq-cq2333/zhujue-de-pangbai" target="_blank" rel="noopener noreferrer">查看源码 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <dialog class="product-player" id="product-player" aria-label="观看《主角的旁白》演示">
+      <form method="dialog">
+        <span lang="zh">主角的旁白</span>
+        <button aria-label="关闭">×</button>
+      </form>
+      <video controls playsinline preload="none" aria-label="观看《主角的旁白》演示"></video>
+    </dialog>
   </section>
 
   <!-- ===================== 学术研究与能力 ===================== -->

@@ -55,7 +55,7 @@
       <a href="#results">成果</a>
       <a href="#experience">經歷</a>
       <a href="#projects">案例</a>
-      <a href="#ai">AI 落地</a>
+      <a href="#ai">AI 作品集</a>
       <a href="#skills">能力</a>
       <a href="#contact">聯絡</a>
     </nav>
@@ -161,7 +161,7 @@
   <section class="section wrap" id="results">
     <p class="eyebrow">Highlights</p>
     <h2 class="section-title">做過什麼</h2>
-    <p class="section-lede">六件有數字、有結論的事，一眼看完。</p>
+    <p class="section-lede">七件有數字、有結論的事，一眼看完。</p>
 
     <div class="bento">
 
@@ -215,6 +215,15 @@
         <h3 class="card-title">AI 自動化報告</h3>
         <p class="card-text">用 Codex / Open Claw 自動生成投資報告、投後管理報告與日報，把重複工作交給機器。</p>
       </article>
+
+      <a id="ai-highlight" class="card reveal wide portfolio-result" href="#portfolio">
+        <p class="card-kicker">AI Portfolio
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+        </p>
+        <div class="card-num"><span data-count="2">2</span><span class="unit">款</span></div>
+        <h3 class="card-title">AI 應用</h3>
+        <p class="card-text">OfferPilot 幫你管理整個求職流程，《主角的旁白》讓你以讀者的視角重讀自己的人生。</p>
+      </a>
     </div>
   </section>
 
@@ -385,10 +394,11 @@
     </div>
   </section>
 
-  <!-- ===================== AI 落地（差異化模組） ===================== -->
-  <section class="section wrap" id="ai">
+  <!-- ===================== AI Portfolio ===================== -->
+  <section class="section wrap" id="ai" aria-labelledby="portfolio-title">
     <p class="eyebrow">AI × Finance</p>
-    <h2 class="section-title">把 AI 真正用進投研流程</h2>
+    <h2 class="section-title" id="portfolio-title">AI 作品集</h2>
+    <h3 class="research-title">把 AI 真正用進投研流程</h3>
     <p class="section-lede">
       這是我區別於普通金融背景候選人的地方。<b>不是"會用 ChatGPT"</b>，而是把重複工作拆開、交給 Agent 跑，自己留出時間做判斷。
     </p>
@@ -398,7 +408,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/></svg>
         </div>
-        <h3 class="card-title">報告生成自動化</h3>
+        <h4 class="card-title">報告生成自動化</h4>
         <p class="card-text">用 Codex 與 Open Claw 串聯模板、資料來源與排版，自動產出投資報告、投後管理報告與日報，減少手工複製貼上的差錯。</p>
       </article>
 
@@ -406,7 +416,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </div>
-        <h3 class="card-title">資料探勘輔助決策</h3>
+        <h4 class="card-title">資料探勘輔助決策</h4>
         <p class="card-text">用 AI 抓取並分析工商註冊資料與公開輿情，交叉印證標的的真實經營狀況，為投資判斷提供第三方視角。</p>
       </article>
 
@@ -414,7 +424,7 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h9"/></svg>
         </div>
-        <h3 class="card-title">材料核驗與歸檔</h3>
+        <h4 class="card-title">材料核驗與歸檔</h4>
         <p class="card-text">支援子基金設立材料的收集、交叉核驗與歸檔，把"哪份檔案和哪份對不上"這類問題在提交前就攔下來。</p>
       </article>
 
@@ -422,10 +432,61 @@
         <div class="ai-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
         </div>
-        <h3 class="card-title">正在系統學 AI</h3>
+        <h4 class="card-title">正在系統學 AI</h4>
         <p class="card-text">2026 年入讀香港城市大學 MSc Artificial Intelligence in Business，把實踐裡的直覺補成體系化的方法。</p>
       </article>
     </div>
+
+    <div class="products" id="portfolio">
+      <article class="card product">
+        <a class="product-cover" href="https://offerpilot-g0m54ho3htz.qoder.zone/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="開啟 OfferPilot，圖為職位配對範例">
+          <img src="../assets/portfolio/offerpilot.svg" width="1000" height="400" loading="lazy" alt="">
+        </a>
+        <div class="product-body">
+          <div class="product-heading">
+            <h3>OfferPilot</h3>
+            <span class="product-platform">Web · 求職工作台</span>
+          </div>
+          <p class="product-hook">從尋找職位到獲得聘書，一站式管理求職全流程。</p>
+          <p class="card-text">我用 Qoder 開發了一個 AI 求職平台，整合各渠道的職位資訊，提供職位配對、履歷編寫、筆試練習、AI 模擬面試及日程管理。求職者可以按職位調整履歷、準備面試，並在同一個看板上跟進每份申請和面試安排。</p>
+          <div class="tags"><span class="tag">Qoder</span><span class="tag">職位配對</span><span class="tag">AI 面試</span><span class="tag">日程管理</span></div>
+          <div class="product-actions">
+            <a class="btn btn-primary btn-sm" href="https://offerpilot-g0m54ho3htz.qoder.zone/" target="_blank" rel="noopener noreferrer">線上體驗 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+            <small>點「查看示例」，無需上傳履歷</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="card product">
+        <a class="product-cover book-cover" href="../assets/portfolio/pangbai.mp4" data-play-film tabindex="-1" aria-label="觀看《主角的旁白》示範">
+          <span><img src="../assets/portfolio/day-xuanhuan.png" width="1080" height="2340" loading="lazy" alt=""></span>
+          <span><img src="../assets/portfolio/day-detail.png" width="1080" height="2340" loading="lazy" alt=""></span>
+        </a>
+        <div class="product-body">
+          <div class="product-heading">
+            <h3 lang="zh">主角的旁白</h3>
+            <span class="product-platform">Android · AI 語音日記</span>
+          </div>
+          <p class="product-hook">人生的主角是你，讀者也是你。</p>
+          <p class="card-text">我用 Codex 輔助開發了這款語音日記。它在手機上將語音轉成文字，再由大型語言模型把日常經歷寫成小說。你可以從七種文體中選一種，跟着旁白，以讀者的視角重溫自己的人生，發現身在其中時忽略的細節。</p>
+          <div class="tags"><span class="tag">Codex</span><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">語音辨識</span><span class="tag">LLM</span></div>
+          <div class="product-actions">
+            <a class="btn btn-primary btn-sm" href="../assets/portfolio/pangbai.mp4" data-play-film>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor" stroke-linejoin="round"/></svg>
+              看 68 秒示範
+            </a>
+            <a class="product-source" href="https://github.com/cq-cq2333/zhujue-de-pangbai" target="_blank" rel="noopener noreferrer">查看原始碼 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <dialog class="product-player" id="product-player" aria-label="觀看《主角的旁白》示範">
+      <form method="dialog">
+        <span lang="zh">主角的旁白</span>
+        <button aria-label="關閉">×</button>
+      </form>
+      <video controls playsinline preload="none" aria-label="觀看《主角的旁白》示範"></video>
+    </dialog>
   </section>
 
   <!-- ===================== 學術研究與能力 ===================== -->
